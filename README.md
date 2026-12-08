@@ -87,7 +87,7 @@
 
 - **Global hotkeys:** `P` / `Esc` pause, `M` music, `X` effects, `L` language (menus only; during any bout, including pause and replay, `L` is pull).
 - **Audio control:** The speaker button (top right on every screen) mutes music and effects together and is remembered.
-- **Touch:** A virtual stick (left / right, down to crouch, up to stand tall) and four buttons.
+- **Touch:** A virtual stick (left / right, down to crouch, up to stand tall) and four buttons; during Grip Balance the Pull and Push touch buttons highlight directly. 2-player mode notes that a physical keyboard is required on touch devices.
 - **Gamepad:** Stick or d-pad, `A` grab, `X` pull, `B` push, `Y` move, `Start` pause.
 - **Persistence:** Settings (master / music / effects volume, mute, TR / EN, Low / High quality, fullscreen) are saved in `localStorage` under `arena.kirkpinar.settings`; career run, best results, coach flag, and golden-belt streak under `arena.kirkpinar.save`; badges under `arena.kirkpinar.ach`. Turkish is the default language.
 
@@ -100,7 +100,7 @@
 | `?debug` | FPS, draw calls, triangles, fighter states and JS errors on screen; `window.kirkpinarSim(seconds)`; `&belt=N` (0-3) presets the golden-belt streak |
 | `?low` | Shadows off, fewer particles and spectators |
 | `?lang=en` / `?lang=tr` | Start language |
-| `?noassets` | Accepted for the arena convention; the game uses no external assets anyway |
+| `?noassets` | Skips loading `assets/3d/*.webp` sprites and sky, keeping procedural fallbacks |
 
 `window.kirkpinar` exposes the live state (`state` incl. the bout `limit` and per-class `limits`, `screen`, `fps`, `drawCalls`, `auto`, `coach`, `belt`, `assets`, `errors`).
 
@@ -151,6 +151,10 @@ Then open <http://localhost:8000/>.
 ## Made with Claude Code
 
 Built by **Claude Sonnet 5.5** with Claude Code from one prompt: [prompts/kirkpinar.md](prompts/kirkpinar.md). No third-party assets are used; Three.js is loaded from jsDelivr under its MIT licence.
+
+### v2.1.1 update (December 2026)
+
+Stability, mobile HUD, accessibility and performance polish: silenced background title-demo throw audio/shake, suspended music and crowd audio with full input reset on pause/Move List, fixed blank What's New window on `L` language switch, unified color-blind palette/shader path and synced text-scale sliders, honoured `?noassets` and portal cross-promotion rules, resolved narrow-phone HUD overlaps, added Grip Balance highlights on touch Pull/Push buttons and a keyboard notice for 2P on touch, removed duplicate shader compile and vignette/grain pass, and fixed the `404.html` heading typo. Full list in Turkish: [CHANGELOG.md](CHANGELOG.md). Gameplay, balance and saves are unchanged.
 
 ### v2.1 update (November 2026)
 

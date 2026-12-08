@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kırkpınar</title>
 <meta name="arena-game" content="kirkpinar">
 <meta name="description" content="Kırkpınar geleneğinden esinlenen 3D fizikli yağlı güreş oyunu: tut, çek, it ve çal; altın kemere giden kariyer, günün meydan okuması ve rozetler. Tarayıcıda, telefonda da oynanır.">
@@ -727,7 +727,11 @@ svg { display: block; }
   margin-bottom: 2px;
 }
 #subs > .cazgir-speech > div { min-width: 0; }
-@media (hover: none) { #subs { bottom: calc(140px + var(--sa-b)); } }
+@media (hover: none) {
+  #subs { bottom: calc(140px + var(--sa-b)); }
+  #hud.tutOn #subs { opacity: 0; }
+  #hud.promptOn #subs { bottom: calc(204px + var(--sa-b)); }
+}
 @media (max-width: 600px) {
   #subs > .cazgir-speech { gap: 8px; padding: 6px 10px; font-size: calc(14px * var(--hud-text-scale, 1)); line-height: 1.3; max-height: 22vh; overflow: hidden; }
   #subs > .cazgir-speech .cazgir-mini { width: 30px; height: 30px; flex: none; }
@@ -974,6 +978,17 @@ svg { display: block; }
   color: #1b1408;
   animation: tbPulse 1s infinite ease-in-out;
 }
+.tb.tut-tell { background: rgba(245, 215, 138, 0.36); border-color: var(--gold-light); color: #fff; box-shadow: 0 0 14px rgba(245, 215, 138, 0.6); }
+.tb.tut-feint { background: rgba(245, 215, 138, 0.45); border-color: var(--gold-light); color: #fff; animation: tutFk 0.16s steps(2) infinite; }
+.tb.tut-read { box-shadow: inset 0 0 0 2px #d8f0b0, 0 0 12px rgba(216, 240, 176, 0.5); border-color: #d8f0b0; color: #d8f0b0; }
+@media (prefers-reduced-motion: reduce) {
+  .tb.tut-feint { animation: none; background: repeating-linear-gradient(135deg, rgba(245, 215, 138, 0.55) 0 6px, rgba(176, 73, 47, 0.4) 6px 12px); }
+}
+html[data-arena-reduced-motion] .tutp .z.fk,
+html[data-arena-reduced-motion] .tb.tut-feint {
+  animation: none;
+  background: repeating-linear-gradient(135deg, rgba(245, 215, 138, 0.55) 0 6px, rgba(176, 73, 47, 0.4) 6px 12px);
+}
 @media (max-height: 480px) {
   #stick { width: 92px; height: 92px; }
   .tbtns { grid-template-columns: repeat(4, 50px); }
@@ -1048,6 +1063,10 @@ svg { display: block; }
 .foot { position: fixed; left: 0; right: 0; bottom: calc(10px + var(--sa-b)); text-align: center; font-size: 12px; color: var(--ink2); z-index: 41; text-shadow: 0 1px 6px #000; }
 .foot a { color: var(--gold); text-decoration: none; padding: 6px 4px; }
 .foot a:hover { text-decoration: underline; }
+@media (max-height: 580px) {
+  #s-title { flex-direction: column; justify-content: flex-start; }
+  .foot { position: static; margin-top: 10px; }
+}
 
 .loadbar {
   width: min(70vw, 300px);
@@ -1317,6 +1336,11 @@ svg { display: block; }
 #coach .cd span { flex: 1; line-height: 1.35; }
 #coach .cd .btn { min-height: 38px; padding: 6px 14px; font-size: 13px; flex: none; }
 #hud.coachOn #toasts { top: calc(var(--coach-top) + 115px + var(--sa-t)); }
+@media (max-width: 760px) {
+  #coach { top: calc(var(--tbb, 62px) + 68px); max-height: calc(100vh - var(--tbb, 62px) - 80px - var(--sa-b)); }
+  #toasts { top: calc(var(--tbb, 62px) + 68px); }
+  #hud.coachOn #toasts { top: calc(var(--tbb, 62px) + 184px); }
+}
 
 /* Phone Landscape adjustments */
 @media (max-height: 500px) and (orientation: landscape) {
@@ -1325,7 +1349,7 @@ svg { display: block; }
   #hud .fbar .pts { font-size: 17px; }
   #hud .fbar .lab { display: none; }
   #hud .meter { height: 6px; margin-top: 2px; }
-  #hud #subs { bottom: calc(6px + var(--sa-b)); width: calc(100vw - 460px); max-width: 400px; }
+  #hud #subs, #hud.promptOn #subs { bottom: calc(6px + var(--sa-b)); width: calc(100vw - 460px); max-width: 400px; }
   #hud #subs > .cazgir-speech { font-size: 13px; padding: 4px 12px; }
   #hud #toasts { top: calc(115px + var(--sa-t)); width: min(23vw, 190px); gap: 3px; }
   #hud #banner { top: calc(52px + var(--sa-t)); font-size: clamp(24px, 5vw, 40px); }
@@ -1376,7 +1400,7 @@ svg { display: block; }
   color: #fff;
 }
 @media (max-width: 760px) {
-  #trainBadge { top: calc(60px + var(--sa-t)); }
+  #trainBadge { top: calc(var(--tbb, 62px) + 68px); }
   #trainBadge .btn { min-height: 28px; padding: 3px 10px; font-size: 11.5px; }
   .ibtn { width: 38px; height: 38px; font-size: 13px; }
   .ibtn svg { width: 19px; height: 19px; }
@@ -3086,10 +3110,9 @@ class Match {
   }
   uLifted(f, o, ia, dt) {
     f.liftU = Math.min(1, f.liftU + dt / 0.45);
-    if (f.e.any && this.phase === 'play') { f.struggle += 1; o.sta = o.sta; o.h[0].fat += 0.012; o.h[1].fat += 0.012; o.lean.z += (this.rng() - 0.5) * 0.14; o.lean.x += (this.rng() - 0.5) * 0.1; }
+    if (f.e.any && this.phase === 'play') { f.struggle += 1; o.h[0].fat += 0.012; o.h[1].fat += 0.012; o.lean.z += (this.rng() - 0.5) * 0.14; o.lean.x += (this.rng() - 0.5) * 0.1; }
     f.sta -= dt * 0.03;
-    f.tiltA = 1.2 * f.liftU; f.tiltDir.x = -(-o.F.z) * -1; f.tiltDir.z = o.F.x * -1; // lying across the carrier's shoulders
-    f.tiltDir.x = o.F.z; f.tiltDir.z = -o.F.x;
+    f.tiltA = 1.2 * f.liftU; f.tiltDir.x = o.F.z; f.tiltDir.z = -o.F.x; // lying across the carrier's shoulders
     if (o.state !== 'carry') { f.state = 'stand'; f.stun = 0.5; f.liftU = 0; }
   }
   // ---- ground work (kündeye almak) ----
@@ -3394,8 +3417,19 @@ const DEBUG = Q.has('debug'), AUTO = Q.has('auto'), LOWQ = Q.has('low'), NOASSET
 const IS_TOUCH = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || 'ontouchstart' in window;
 const IS_PHONE = Math.min(innerWidth, innerHeight) < 520;
 let RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); // reduced motion: no camera shake for the grip-balance counter
-// arena-kit: the accessibility panel's "reduce motion" drives the same flag (its default already follows the OS setting)
-if (window.Arena) { RM = !!Arena.settings.reducedMotion; Arena.on('settings', s => { RM = !!s.reducedMotion; }); }
+// arena-kit: the accessibility panel's "reduce motion" and "text size" drive the same settings
+if (window.Arena) {
+  RM = !!Arena.settings.reducedMotion;
+  Arena.on('settings', s => {
+    RM = !!s.reducedMotion;
+    if (typeof s.textScale === 'number' && Math.abs(s.textScale - (settings.textScale || 1)) > 0.001) {
+      applyTextScale(s.textScale, false);
+      saveSettings();
+      const sl = $('#sTextScale'); if (sl) sl.value = String(settings.textScale);
+      const v = $('#vTextScale'); if (v) v.textContent = Math.round(settings.textScale * 100) + '%';
+    }
+  });
+}
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
@@ -3403,7 +3437,7 @@ const LS = {
 const $ = (s, r) => (r || document).querySelector(s);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
-const settings = Object.assign({ master: 0.8, music: 0.6, sfx: 0.8, muted: false, lang: /^tr/i.test(navigator.language || '') ? 'tr' : 'en', quality: IS_PHONE ? 'low' : 'high', colorBlind: 'off', textScale: 1.0 }, LS.get('arena.kirkpinar.settings', {}));
+const settings = Object.assign({ master: 0.8, music: 0.6, sfx: 0.8, muted: false, lang: /^tr/i.test(navigator.language || '') ? 'tr' : 'en', quality: IS_PHONE ? 'low' : 'high', colorBlind: 'off', textScale: (window.Arena && Arena.settings && typeof Arena.settings.textScale === 'number') ? Arena.settings.textScale : 1.0 }, LS.get('arena.kirkpinar.settings', {}));
 if (Q.get('lang') === 'en' || Q.get('lang') === 'tr') settings.lang = Q.get('lang');
 if (LOWQ) settings.quality = 'low';
 const saveSettings = () => LS.set('arena.kirkpinar.settings', settings);
@@ -3496,7 +3530,9 @@ const AU = {
     s.connect(f); f.connect(g); g.connect(dest || this.sfx); s.start(t, Math.random()); s.stop(t + dur + 0.05);
   },
   play(name, k) {
-    if (!this.ctx || !this.sfxOn || settings.muted) return; k = k === undefined ? 1 : k;
+    if (!this.ctx || !this.sfxOn || settings.muted || document.hidden) return;
+    if (typeof G !== 'undefined' && (G.paused || G.screen === 'pause')) return;
+    k = k === undefined ? 1 : k;
     const c = this.ctx;
     switch (name) {
       case 'grab': this.burst(0.09, 'lowpass', 900, 0.7, 0.35 * k); this.tone(150, 0.1, 'sine', 0.25 * k, 90); break;
@@ -3552,7 +3588,8 @@ const PSEQ = [0, 1, 0, 2, 3, 1, 2, 3];
 const DAVUL = ['D', 0, 't', 0, 'D', 0, 't', 't', 0];
 const MUS = { tick: 0, next: 0, dur: 0.17, intense: 0 };
 function musicSched() {
-  if (!AU.ctx || !AU.musicOn || settings.muted || document.hidden) return;
+  if (!AU.ctx || AU.ctx.state !== 'running' || !AU.musicOn || settings.muted || document.hidden) return;
+  if (typeof G !== 'undefined' && (G.paused || G.screen === 'pause')) return;
   const now = AU.ctx.currentTime;
   if (MUS.next < now - 0.5) MUS.next = now + 0.05;
   while (MUS.next < now + 0.3) {
@@ -3593,9 +3630,9 @@ if (window.Arena) Arena.perf.attach({ setPixelRatio: r => { renderer.setPixelRat
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
-// arena-core v2 render preset: the game keeps its own Neutral tone mapping and IBL ('koru', ortam 0);
-// CSS vignette + grain and a grade (no composer: on Intel UHD the bloom composer cost ~12% fps at 1280x720)
-const FX = window.ArenaCore ? ArenaCore.render.setup(renderer, scene, camera, { tonlama: 'koru', ortam: 0, bloom: false, vinyet: 0.28, grain: 0.03, renk: { doygunluk: 1.08, kontrast: 1.06 } }) : null;
+// arena-core v2 render preset: the game keeps its own Neutral tone mapping, IBL ('koru', ortam 0) and #vig vignette;
+// vinyet/grain are 0 here to avoid duplicating #vig and adding a full-screen SVG turbulence blend layer
+const FX = window.ArenaCore ? ArenaCore.render.setup(renderer, scene, camera, { tonlama: 'koru', ortam: 0, bloom: false, vinyet: 0, grain: 0, renk: { doygunluk: 1.08, kontrast: 1.06 } }) : null;
 const HIGH = () => settings.quality === 'high' && !LOWQ;
 renderer.shadowMap.enabled = HIGH();
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -3653,13 +3690,14 @@ vec3 applyColorBlind(vec3 col, int mode) {
   return mat;
 }
 
+const KISP_DEFAULT = '#4a2c18';
 function applyColorBlind(mode) {
   settings.colorBlind = mode || 'off';
   saveSettings();
   const val = settings.colorBlind === 'deuteranopia' ? 1 : (settings.colorBlind === 'protanopia' ? 2 : 0);
   cbUniform.value = val;
 
-  // Immediate grass hue shift
+  // Immediate grass hue shift (single color path; not combined with cb shader)
   if (typeof ground !== 'undefined' && ground && ground.material) {
     if (settings.colorBlind === 'deuteranopia') {
       ground.material.color.set('#d4bb60'); // Golden-amber turf
@@ -3668,7 +3706,6 @@ function applyColorBlind(mode) {
     } else {
       ground.material.color.set('#ffffff'); // Default olive grass
     }
-    ground.material.needsUpdate = true;
   }
 
   if (typeof field !== 'undefined' && field && field.material) {
@@ -3679,20 +3716,13 @@ function applyColorBlind(mode) {
     } else {
       field.material.color.set('#ffffff');
     }
-    field.material.needsUpdate = true;
   }
 
   // Immediate kıspet hue shift for all active wrestlers
+  const kispCol = settings.colorBlind === 'deuteranopia' ? '#18223c' : (settings.colorBlind === 'protanopia' ? '#5e3c12' : KISP_DEFAULT);
   const updateRigKispet = (r) => {
     if (!r || !r.kispM) return;
-    if (settings.colorBlind === 'deuteranopia') {
-      r.kispM.color.set('#18223c'); // Slate navy leather (high-contrast against golden turf)
-    } else if (settings.colorBlind === 'protanopia') {
-      r.kispM.color.set('#5e3c12'); // Rich bronze leather (high-contrast against teal meadow)
-    } else {
-      r.kispM.color.set('#3a2c14'); // Classic dark brown leather
-    }
-    r.kispM.needsUpdate = true;
+    r.kispM.color.set(kispCol);
   };
 
   if (typeof G !== 'undefined' && G.match && G.match.f) {
@@ -3702,23 +3732,21 @@ function applyColorBlind(mode) {
   }
   if (typeof scene !== 'undefined' && scene) {
     scene.traverse(o => {
-      if (o.isMesh && o.material && o.material.isMeshStandardMaterial && o.material.roughness === 0.5 && o.material.envMapIntensity === 0.75) {
-        if (settings.colorBlind === 'deuteranopia') o.material.color.set('#18223c');
-        else if (settings.colorBlind === 'protanopia') o.material.color.set('#5e3c12');
-        else o.material.color.set('#3a2c14');
-        o.material.needsUpdate = true;
+      if (o.isMesh && o.material && o.material.userData && o.material.userData.isKispet) {
+        o.material.color.set(kispCol);
       }
     });
   }
 }
 
-function applyTextScale(scale) {
+function applyTextScale(scale, persistArena) {
   if (scale !== undefined) settings.textScale = clamp(+scale, 0.85, 1.6);
   const s = settings.textScale || 1.0;
   document.documentElement.style.setProperty('--hud-text-scale', String(s));
   document.documentElement.style.setProperty('--arena-text-scale', String(s));
   if (window.Arena && Arena.settings) {
     Arena.settings.textScale = s;
+    if (persistArena && Arena._store && Arena._store.set) Arena._store.set('settings.v1', Arena.settings);
   }
 }
 
@@ -3750,6 +3778,7 @@ scene.fog = new THREE.Fog(0xd4be96, 70, 230);
 const S3 = { loaded: [], failed: [], tex: {} };
 const TL3 = new THREE.TextureLoader();
 function tex3(name, onLoad) {
+  if (NOASSETS) return null;
   let t = S3.tex[name];
   if (!t) {
     t = S3.tex[name] = TL3.load('assets/3d/' + name + '.webp', () => { t.userData.ok = true; S3.loaded.push(name); for (const f of t.userData.cbs.splice(0)) f(t); }, undefined, () => S3.failed.push(name));
@@ -3796,7 +3825,7 @@ function grassTexture() {
   for (let i = 0; i < 2600; i++) { const v = Math.random(); g.fillStyle = v < 0.5 ? 'rgba(38,50,22,.38)' : 'rgba(180,205,100,.24)'; g.fillRect(Math.random() * 256, Math.random() * 256, 1.4, 3.4); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(50, 50); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
-const ground = new THREE.Mesh(new THREE.CircleGeometry(150, 48), hookColorBlindShader(new THREE.MeshLambertMaterial({ map: grassTexture() })));
+const ground = new THREE.Mesh(new THREE.CircleGeometry(150, 48), new THREE.MeshLambertMaterial({ map: grassTexture() }));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 const FIELD_R = 12.3;
 function fieldTexture() {
@@ -3810,7 +3839,7 @@ function fieldTexture() {
   g.strokeStyle = 'rgba(240,226,192,.25)'; g.lineWidth = 3; g.beginPath(); g.arc(R, R, R * (3.4 / FIELD_R), 0, 7); g.stroke();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-const field = new THREE.Mesh(new THREE.CircleGeometry(FIELD_R, 64), hookColorBlindShader(new THREE.MeshLambertMaterial({ map: fieldTexture() })));
+const field = new THREE.Mesh(new THREE.CircleGeometry(FIELD_R, 64), new THREE.MeshLambertMaterial({ map: fieldTexture() }));
 field.rotation.x = -Math.PI / 2; field.position.y = 0.004; field.receiveShadow = true; scene.add(field);
 function sandTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
@@ -4290,8 +4319,9 @@ const CHB = 1.12; // chibi: chunkier limbs and torso (meshes only; bones, reach 
 function makeRig(spec, side) {
   const s = spec.scale, heavy = clamp((spec.mass - 0.85) / 0.45, 0, 1), hv = (1 + 0.1 * heavy) * CHB, face = yuzOf(spec, side || 0);
   const skinM = new THREE.MeshPhysicalMaterial({ color: YUZ_DERI[face], vertexColors: true, roughness: 0.45, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.3, envMapIntensity: 0.9, emissive: new THREE.Color('#c89b3c'), emissiveIntensity: 0.03 });
-  const kispColor = settings.colorBlind === 'deuteranopia' ? '#18223c' : (settings.colorBlind === 'protanopia' ? '#5e3c12' : '#4a2c18');
-  const kispM = hookColorBlindShader(new THREE.MeshStandardMaterial({ color: kispColor, vertexColors: true, roughness: 0.5, envMapIntensity: 0.75 }));
+  const kispColor = settings.colorBlind === 'deuteranopia' ? '#18223c' : (settings.colorBlind === 'protanopia' ? '#5e3c12' : KISP_DEFAULT);
+  const kispM = new THREE.MeshStandardMaterial({ color: kispColor, vertexColors: true, roughness: 0.5, envMapIntensity: 0.75 });
+  kispM.userData.isKispet = true;
   const trimM = stdMat('#c89b3c', 0.5);
   const bandM = stdMat(spec.band, 0.5);
   const headM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, envMapIntensity: 0.9, emissive: new THREE.Color('#c89b3c'), emissiveIntensity: 0.03 });
@@ -4556,7 +4586,7 @@ const pMat = new THREE.ShaderMaterial({
   fragmentShader: 'varying vec3 vc; varying float va; void main(){ vec2 d=gl_PointCoord-0.5; float r=length(d)*2.0; float a=smoothstep(1.0,0.2,r)*va; if(a<0.01) discard; gl_FragColor=vec4(vc,a); }'
 });
 const points = new THREE.Points(pGeo, pMat); points.frustumCulled = false; scene.add(points);
-let pCursor = 0;
+let pCursor = 0, pActive = false;
 function emitP(x, y, z, n, speed, color, size, life, grav, spread) {
   if (!HIGH()) n = Math.ceil(n * 0.5);
   const c = new THREE.Color(color);
@@ -4566,16 +4596,23 @@ function emitP(x, y, z, n, speed, color, size, life, grav, spread) {
     pVel[i * 3] = Math.cos(a) * sp * (spread || 1); pVel[i * 3 + 1] = (0.3 + e) * sp * 0.8; pVel[i * 3 + 2] = Math.sin(a) * sp * (spread || 1);
     pCol[i * 3] = c.r; pCol[i * 3 + 1] = c.g; pCol[i * 3 + 2] = c.b; pS0[i] = size * (0.7 + Math.random() * 0.6); pLife[i] = pMax[i] = life * (0.7 + Math.random() * 0.6); pGrav[i] = grav;
   }
+  if (n > 0) pActive = true;
 }
 function updateParticles(dt) {
+  if (!pActive) return;
+  let alive = false;
   for (let i = 0; i < PN; i++) {
     if (pLife[i] <= 0) { pAlpha[i] = 0; pSize[i] = 0; continue; }
-    pLife[i] -= dt; const u = pLife[i] / pMax[i];
+    pLife[i] -= dt;
+    if (pLife[i] <= 0) { pLife[i] = 0; pAlpha[i] = 0; pSize[i] = 0; continue; }
+    alive = true;
+    const u = pLife[i] / pMax[i];
     pVel[i * 3 + 1] -= pGrav[i] * dt; pPos[i * 3] += pVel[i * 3] * dt; pPos[i * 3 + 1] += pVel[i * 3 + 1] * dt; pPos[i * 3 + 2] += pVel[i * 3 + 2] * dt;
     if (pPos[i * 3 + 1] < 0.02) { pPos[i * 3 + 1] = 0.02; pVel[i * 3 + 1] *= -0.2; pVel[i * 3] *= 0.6; pVel[i * 3 + 2] *= 0.6; }
     pAlpha[i] = Math.min(1, u * 2.4) * 0.85; pSize[i] = pS0[i] * (0.6 + 0.6 * (1 - u));
   }
   pGeo.attributes.position.needsUpdate = pGeo.attributes.palpha.needsUpdate = pGeo.attributes.psize.needsUpdate = pGeo.attributes.pcolor.needsUpdate = true;
+  if (!alive) pActive = false;
 }
 
 // ============================================================ i18n
@@ -4584,13 +4621,13 @@ const TX = {
     tagline: 'Yağlı güreşin ruhu', how: 'Yağlı kıspetten tut, dengeyi boz, hamle yandığında vur. Sırtı yere gelen kaybeder.',
     play: 'Oyna', cont: 'Kariyer merdiveni', settings: 'Ayarlar', howto: 'Nasıl oynanır', back: 'Geri', lang: 'English', loading: 'Yükleniyor…', ready: 'Hazır',
     best: 'En iyi', bestFast: 'en hızlı galibiyet', bestTitles: 'başpehlivanlık', bestWins: 'galibiyet',
-    modeTitle: 'Oyun modu', modeSub: 'Nasıl güreşmek istersin?', career: 'Kariyer', careerD: 'Deste\'den Başpehlivan\'a 5 sınıfta yüksel.', quick: 'Hızlı maç', quickD: 'Rakibini ve zorluğu seç.', versus: '2 oyuncu', versusD: 'Aynı klavyede karşılıklı.',
+    modeTitle: 'Oyun modu', modeSub: 'Nasıl güreşmek istersin?', career: 'Kariyer', careerD: 'Deste\'den Başpehlivan\'a 5 sınıfta yüksel.', quick: 'Hızlı maç', quickD: 'Rakibini ve zorluğu seç.', versus: '2 oyuncu', versusD: 'Aynı klavyede karşılıklı.', versusTouch: 'Fiziksel klavye gerekir.',
     quickTitle: 'Hızlı maç', quickSub: 'Rakip tarzı, sınıf ve zorluk seç.', style: 'Rakip tarzı', diff: 'Zorluk', cls: 'Sıklet', easy: 'Kolay', normal: 'Normal', hard: 'Zor', random: 'Rastgele', start: 'Başla',
     strong: 'Güçlü', fast: 'Hızlı', defensive: 'Savunmacı', tricky: 'Kurnaz',
     strongD: 'Sert çeker, kaldırmayı sever.', fastD: 'Çevik, sürekli yeniden tutar.', defensiveD: 'Sağlam durur, hatanı bekler.', trickyD: 'Kıspeti tutar, çaprast ve kanca arar.',
     deste: 'Deste', ayak: 'Ayak', orta: 'Orta', basalti: 'Başaltı', baspehlivan: 'Başpehlivan',
     ladderTitle: 'Kariyer merdiveni', ladderSub: 'Her sınıfta sırayla rakiplerini yen. En tepede altın kemer var.', belt: 'Altın kemer', beltD: 'Başpehlivan sınıfını geç.',
-    next: 'Sıradaki maç', round: 'Tur', yourTurn: 'Sıradaki', done: 'tamam', locked: 'kilitli', newCareer: 'Yeni kariyer',
+    next: 'Sıradaki maç', round: 'Tur', yourTurn: 'Sıradaki', done: 'tamam', newCareer: 'Yeni kariyer',
     vsTitle: 'Karşılaşma', strength: 'Güç', speed: 'Hız', defense: 'Savunma', tech: 'Teknik', enter: 'Meydana çık',
     you: 'Sen', p1: 'Oyuncu 1', p2: 'Oyuncu 2',
     stamina: 'Dayanıklılık', grip: 'Kavrama', bGrab: 'Tut', bPull: 'Çek', bPush: 'İt/Kaldır', bMove: 'Hamle', coachStickDown: 'Çubuk ↓',
@@ -4624,7 +4661,7 @@ const TX = {
     oilLim: 'yağ sınırı', beltYear: 'Yıl {n} / 3', beltKept: 'Kemer kalıcı olarak senin', beltHall: 'Kemer salonu', abandonWarn: 'Devam eden kariyeri bırakmak kemer serisini sıfırlar.',
     a11y: 'Erişilebilirlik', share: 'Paylaş', anotherGame: 'Başka oyun', daily: 'Günün Meydan Okuması', dailyD: 'Herkese aynı rakip, sıklet ve tutuş; günde bir yeni eşleşme.',
     streakLine: 'Seri {s} gün · en iyi {b}', dailyDone: 'bugün tamam', shareWin: 'Kazandım: {how} · {time} · {pts}', shareLose: 'Kaybettim: {how} · {time} · {pts}', shareTitle: 'Başpehlivan oldum · {n} galibiyet',
-    newsBtn: 'Yenilikler · Rozetler', newsTitle: 'Yenilikler', newsVer: 'Sürüm 2.1 · Kasım 2026', badgesTitle: 'Rozetler', recordsTitle: 'Rekorlar (bu cihazda)', moreGames: 'Diğer oyunlar', achNew: 'Yeni rozet: ', locked: 'Kilitli', recWins: 'Galibiyet', recTitles: 'Başpehlivanlık', recFast: 'En hızlı galibiyet', recStreak: 'Üst üste galibiyet',
+    newsBtn: 'Yenilikler · Rozetler', newsTitle: 'Yenilikler', newsVer: 'Sürüm 2.1.1 · Aralık 2026', badgesTitle: 'Rozetler', recordsTitle: 'Rekorlar (bu cihazda)', moreGames: 'Diğer oyunlar', achNew: 'Yeni rozet: ', locked: 'Kilitli', recWins: 'Galibiyet', recTitles: 'Başpehlivanlık', recFast: 'En hızlı galibiyet', recStreak: 'Üst üste galibiyet',
     nw1: 'Rozetler: ilk galibiyet, künde, yere çalma, günün pehlivanı ve altın kemer gibi 9 rozet; bu cihazda saklanır.', nw2: 'Rekorlar bu pencerede: galibiyet, başpehlivanlık, en hızlı galibiyet ve üst üste galibiyet.', nw3: 'Başlık ekranında sürüm etiketi ve "Diğer oyunlar" bağlantısı.', nw4: 'Azaltılmış hareket açıkken bitiş konfetisi artık çıkmıyor.', nw5: 'Sayfa: Türkçe açıklama, paylaşım kartı, simge, tema rengi ve 404 sayfası.',
     ach_first: 'İlk Galibiyet', ach_firstD: 'Bir güreşi kazan.', ach_fast: 'Şimşek', ach_fastD: '25 saniyede ya da daha kısa sürede kazan.', ach_kunde: 'Künde Ustası', ach_kundeD: 'Rakibi künde ile yen.', ach_throw: 'Yere Çalan', ach_throwD: 'Yere çalarak ya da taşıyarak kazan.', ach_streak3: 'Üçleme', ach_streak3D: 'Üst üste 3 güreş kazan.', ach_daily: 'Günün Pehlivanı', ach_dailyD: 'Günün meydan okumasını kazan.', ach_ten: 'On Galibiyet', ach_tenD: 'Toplam 10 güreş kazan.', ach_title: 'Başpehlivan', ach_titleD: 'Kariyeri bitir.', ach_belt: 'Altın Kemer', ach_beltD: 'Kemeri kalıcı olarak kazan.',
     awWin: 'Kırkpınar: ilk galibiyet', awTitle: 'Kırkpınar: Başpehlivan', awBelt: 'Kırkpınar: altın kemer',
@@ -4651,13 +4688,13 @@ const TX = {
     tagline: 'The spirit of oil wrestling', how: 'Grab the oiled kıspet, break your rival\'s balance, strike when the move lights up. A back on the grass loses.',
     play: 'Play', cont: 'Career ladder', settings: 'Settings', howto: 'How to play', back: 'Back', lang: 'Türkçe', loading: 'Loading…', ready: 'Ready',
     best: 'Best', bestFast: 'fastest win', bestTitles: 'titles', bestWins: 'wins',
-    modeTitle: 'Game mode', modeSub: 'How do you want to wrestle?', career: 'Career', careerD: 'Climb from Deste to Başpehlivan through 5 classes.', quick: 'Quick match', quickD: 'Pick your rival and difficulty.', versus: '2 players', versusD: 'Head to head on one keyboard.',
+    modeTitle: 'Game mode', modeSub: 'How do you want to wrestle?', career: 'Career', careerD: 'Climb from Deste to Başpehlivan through 5 classes.', quick: 'Quick match', quickD: 'Pick your rival and difficulty.', versus: '2 players', versusD: 'Head to head on one keyboard.', versusTouch: 'Requires a physical keyboard.',
     quickTitle: 'Quick match', quickSub: 'Pick a rival style, class and difficulty.', style: 'Rival style', diff: 'Difficulty', cls: 'Weight class', easy: 'Easy', normal: 'Normal', hard: 'Hard', random: 'Random', start: 'Start',
     strong: 'Strong', fast: 'Fast', defensive: 'Defensive', tricky: 'Tricky',
     strongD: 'Pulls hard and loves to lift.', fastD: 'Agile, regrips constantly.', defensiveD: 'Stands solid, waits for your mistake.', trickyD: 'Goes for the kıspet, çaprast and hooks.',
     deste: 'Deste', ayak: 'Ayak', orta: 'Orta', basalti: 'Başaltı', baspehlivan: 'Başpehlivan',
     ladderTitle: 'Career ladder', ladderSub: 'Beat every rival of each class in turn. The golden belt waits at the top.', belt: 'Golden belt', beltD: 'Win the Başpehlivan class.',
-    next: 'Next match', round: 'Round', yourTurn: 'Up next', done: 'done', locked: 'locked', newCareer: 'New career',
+    next: 'Next match', round: 'Round', yourTurn: 'Up next', done: 'done', newCareer: 'New career',
     vsTitle: 'The bout', strength: 'Strength', speed: 'Speed', defense: 'Defence', tech: 'Technique', enter: 'Enter the field',
     you: 'You', p1: 'Player 1', p2: 'Player 2',
     stamina: 'Stamina', grip: 'Grip', bGrab: 'Grab', bPull: 'Pull', bPush: 'Push/Lift', bMove: 'Move', coachStickDown: 'Stick ↓',
@@ -4691,7 +4728,7 @@ const TX = {
     oilLim: 'oil limit', beltYear: 'Year {n} of 3', beltKept: 'Belt kept for good', beltHall: 'Belt hall', abandonWarn: 'Abandoning a run in progress resets your belt streak.',
     a11y: 'Accessibility', share: 'Share', anotherGame: 'Another game', daily: 'Daily challenge', dailyD: 'Same rival, class and grip for everyone; a new pairing every day.',
     streakLine: 'Streak {s} · best {b}', dailyDone: 'done today', shareWin: 'Won: {how} · {time} · {pts}', shareLose: 'Lost: {how} · {time} · {pts}', shareTitle: 'Became Başpehlivan · {n} wins',
-    newsBtn: "What's new · Badges", newsTitle: "What's new", newsVer: 'Version 2.1 · November 2026', badgesTitle: 'Badges', recordsTitle: 'Records (on this device)', moreGames: 'More games', achNew: 'New badge: ', locked: 'Locked', recWins: 'Wins', recTitles: 'Titles', recFast: 'Fastest win', recStreak: 'Win streak',
+    newsBtn: "What's new · Badges", newsTitle: "What's new", newsVer: 'Version 2.1.1 · December 2026', badgesTitle: 'Badges', recordsTitle: 'Records (on this device)', moreGames: 'More games', achNew: 'New badge: ', locked: 'Locked', recWins: 'Wins', recTitles: 'Titles', recFast: 'Fastest win', recStreak: 'Win streak',
     nw1: 'Badges: 9 badges such as first win, künde, slam, daily champion and the golden belt, kept on this device.', nw2: 'Records in this window: wins, titles, fastest win and win streak.', nw3: 'A version tag on the title screen and a "More games" link.', nw4: 'The ending confetti no longer plays when reduced motion is on.', nw5: 'Page: description, share card, icon, theme colour and a 404 page.',
     ach_first: 'First Win', ach_firstD: 'Win a bout.', ach_fast: 'Lightning', ach_fastD: 'Win in 25 seconds or less.', ach_kunde: 'Künde Master', ach_kundeD: 'Win by künde.', ach_throw: 'The Slammer', ach_throwD: 'Win by a slam or a carry.', ach_streak3: 'Hat-trick', ach_streak3D: 'Win 3 bouts in a row.', ach_daily: "Day's Pehlivan", ach_dailyD: 'Win the daily challenge.', ach_ten: 'Ten Wins', ach_tenD: 'Win 10 bouts in total.', ach_title: 'Başpehlivan', ach_titleD: 'Finish the career.', ach_belt: 'Golden Belt', ach_beltD: 'Keep the belt for good.',
     awWin: 'Kırkpınar: first win', awTitle: 'Kırkpınar: Başpehlivan', awBelt: 'Kırkpınar: golden belt',
@@ -4753,7 +4790,9 @@ const dykHtml = i => `<div class="dyk-inner">${CAZGIR_MINI}<div><b>${t('dyk')}</
 const WIN_TR = n => 'Meydanın galibi ' + n + '!', WIN_EN = n => 'The winner of the field: ' + n + '!';
 
 // ============================================================ svg art & manuscript illumination
-const CAZGIR_MINI = `<span class="cazgir-mini c3" aria-hidden="true"><img src="assets/3d/cazgir-yuz.webp" alt="" width="102" height="96"></span>`;
+const CAZGIR_MINI = NOASSETS
+  ? `<span class="cazgir-mini c3" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="14" r="7" fill="#e0b08a"/><ellipse cx="16" cy="8" rx="9" ry="4" fill="#f1ead6"/><path d="M10 26c2-5 10-5 12 0" fill="#8e1b1b"/></svg></span>`
+  : `<span class="cazgir-mini c3" aria-hidden="true"><img src="assets/3d/cazgir-yuz.webp" alt="" width="102" height="96"></span>`;
 
 const CREST = `<svg class="crest" viewBox="0 0 200 200" role="img" aria-label="Kırkpınar Er Meydanı">
 <defs>
@@ -4908,6 +4947,7 @@ function checkAch(youWin, M, R, cfg, endGame) {
   LS.set('arena.kirkpinar.ach', ach);
   return now;
 }
+const onPortal = () => !!(window.Arena && Arena.portal && Arena.portal.name !== 'none');
 function newsHtml() {
   const b = store.best, got = ach.got || {}, n = ACH_IDS.filter(i => got[i]).length;
   return `<h2>${t('newsTitle')}</h2><p class="sub">${t('newsVer')}</p>
@@ -4916,24 +4956,28 @@ function newsHtml() {
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:12px">${ACH_IDS.map(i => `<div class="move-card" style="opacity:${got[i] ? 1 : 0.55}"><div class="move-name">${got[i] ? '★ ' : '☆ '}${t('ach_' + i)}</div><div class="move-cond">${got[i] ? t('ach_' + i + 'D') : t('locked') + ' · ' + t('ach_' + i + 'D')}</div></div>`).join('')}</div>
     <div class="move-cat-title">${t('recordsTitle')}</div>
     <div class="kv"><div><b>${b.wins || 0}</b><small>${t('recWins')}</small></div><div><b>${b.titles || 0}</b><small>${t('recTitles')}</small></div><div><b>${b.fastest ? fmtTime(b.fastest) : '–'}</b><small>${t('recFast')}</small></div><div><b>${ach.bestStreak || 0}</b><small>${t('recStreak')}</small></div></div>
-    <div class="row" style="margin-top:12px">${menuBtn('newsback', t('back'), 'primary')}<a class="btn" id="bHub" style="text-decoration:none" href="https://furkiozknn.github.io/" target="_blank" rel="noopener">${t('moreGames')}</a></div>`;
+    <div class="row" style="margin-top:12px">${menuBtn('newsback', t('back'), 'primary')}${onPortal() ? '' : `<a class="btn" id="bHub" style="text-decoration:none" href="https://furkiozknn.github.io/" target="_blank" rel="noopener">${t('moreGames')}</a>`}</div>`;
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && SCREENS.news && !SCREENS.news.hidden) { SCREENS.news.hidden = true; e.stopPropagation(); e.preventDefault(); } }, true);
 function buildScreens() {
   for (const k in SCREENS) SCREENS[k].remove();
   const best = store.best; const bestTxt = (best.wins || best.titles) ? `${t('best')}: ${best.wins} ${t('bestWins')} · ${best.titles} ${t('bestTitles')}${best.fastest ? ' · ' + fmtTime(best.fastest) + ' ' + t('bestFast') : ''}` : '';
   const hasCareer = !!(store.run && (store.run.midCareer || store.run.wins > 0 || store.run.losses > 0 || (store.run.ci || store.run.class || 0) > 0 || (store.run.oi || store.run.boutIndex || 0) > 0));
-  mkScreen('title', 'grad', `<div class="title-wrap"><div class="title-figs"><img class="tf l" src="assets/3d/figur-acemi.webp" alt="" width="163" height="360">${CREST}<img class="tf r" src="assets/3d/figur-pehlivan.webp" alt="" width="268" height="360"></div><h1>Kırkpınar</h1><div class="tag">${t('tagline')}</div><p class="how">${t('how')}</p>
+  const titleFigs = NOASSETS ? CREST : `<img class="tf l" src="assets/3d/figur-acemi.webp" alt="" width="163" height="360">${CREST}<img class="tf r" src="assets/3d/figur-pehlivan.webp" alt="" width="268" height="360">`;
+  const footHtml = onPortal()
+    ? `v2.1.1 · ${settings.lang === 'tr' ? 'Aralık 2026' : 'Dec 2026'} · Claude Game Arena`
+    : `v2.1.1 · ${settings.lang === 'tr' ? 'Aralık 2026' : 'Dec 2026'} · <a href="https://furkiozknn.github.io/" target="_blank" rel="noopener">${t('moreGames')}</a> · Claude Game Arena · built by <a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">Claude Sonnet 5.5</a>`;
+  mkScreen('title', 'grad', `<div class="title-wrap"><div class="title-figs">${titleFigs}</div><h1>Kırkpınar</h1><div class="tag">${t('tagline')}</div><p class="how">${t('how')}</p>
     <div class="menu" id="mTitle"><div id="loadBox" style="width:100%"><div style="text-align:center;color:var(--ink2);font-size:14px" id="loadTxt">${t('loading')}</div><div class="loadbar"><i id="loadI"></i></div></div>
     ${menuBtn(hasCareer ? 'continueCareer' : 'play', hasCareer ? t('continueCareer') : t('play'), 'primary', 'id="bPlay" hidden')}${store.run ? menuBtn('continue', t('cont'), 'gold', 'id="bCont" hidden') : ''}
     <div class="row">${menuBtn('mode', t('more'), '', 'id="bMore"')}${menuBtn('training', t('training'), '', 'id="bTrainTitle"')}</div>
     <div class="row">${menuBtn('howto', t('howto'))}${menuBtn('settings', t('settings'))}</div>
     <div class="row">${menuBtn('news', t('newsBtn'))}${menuBtn('lang', t('lang'))}</div></div><div class="dykline" id="loadDyk">${dykHtml(dykN % FACTS.length)}</div><div class="best">${bestTxt}</div></div>
-    <div class="foot">v2.1 · ${settings.lang === 'tr' ? 'Kasım 2026' : 'Nov 2026'} · <a href="https://furkiozknn.github.io/" target="_blank" rel="noopener">${t('moreGames')}</a> · Claude Game Arena · built by <a href="https://github.com/Furkiozknn" target="_blank" rel="noopener">Claude Sonnet 5.5</a></div>`);
+    <div class="foot">${footHtml}</div>`);
   mkScreen('mode', 'grad', `<div class="panel glass"><h2>${t('modeTitle')}</h2><p class="sub">${t('modeSub')}</p><div class="cards" style="grid-template-columns:1fr">
     <button class="card" data-act="career"><b>${t('career')}</b><small>${t('careerD')}</small></button>
     <button class="card" data-act="quickcfg"><b>${t('quick')}</b><small>${t('quickD')}</small></button>
-    <button class="card" data-act="versus"><b>${t('versus')}</b><small>${t('versusD')}</small></button>
+    <button class="card" data-act="versus"><b>${t('versus')}</b><small>${t('versusD')}${IS_TOUCH ? ' · ' + t('versusTouch') : ''}</small></button>
     <button class="card" data-act="training" id="bCardTraining"><b>${t('training')}</b><small>${t('trainingD')}</small></button>
     ${window.Arena ? (d => `<button class="card" data-act="daily"><b>${t('daily')}</b><small>${t('dailyD')} ${d.done ? t('dailyDone') + ' · ' : ''}${t('streakLine').replace('{s}', d.streak).replace('{b}', d.best)}</small></button>`)(Arena.daily()) : ''}</div>
     <div class="row">${menuBtn('title', t('back'))}</div></div>`);
@@ -4955,7 +4999,7 @@ function buildScreens() {
     <div class="field"><label>${t('language')}</label><div class="seg"><button class="${settings.lang === 'tr' ? 'on' : ''}" data-act="setlang" data-v="tr">TR</button><button class="${settings.lang === 'en' ? 'on' : ''}" data-act="setlang" data-v="en">EN</button></div></div>
     <div class="field"><label>${t('quality')}</label><div class="seg"><button class="${settings.quality === 'low' ? 'on' : ''}" data-act="setq" data-v="low">${t('low')}</button><button class="${settings.quality === 'high' ? 'on' : ''}" data-act="setq" data-v="high">${t('high')}</button></div></div>
     <div class="field"><label>${t('colorBlind')}</label><div class="seg"><button class="${settings.colorBlind === 'off' ? 'on' : ''}" data-act="setcb" data-v="off">${t('cbOff')}</button><button class="${settings.colorBlind === 'deuteranopia' ? 'on' : ''}" data-act="setcb" data-v="deuteranopia">${t('cbDeut')}</button><button class="${settings.colorBlind === 'protanopia' ? 'on' : ''}" data-act="setcb" data-v="protanopia">${t('cbProt')}</button></div></div>
-    <div class="field"><label for="sTextScale">${t('hudTextScale')}</label><input type="range" id="sTextScale" min="0.85" max="1.5" step="0.05" value="${settings.textScale || 1.0}"><span class="val" id="vTextScale"></span></div>
+    <div class="field"><label for="sTextScale">${t('hudTextScale')}</label><input type="range" id="sTextScale" min="0.85" max="1.6" step="0.05" value="${settings.textScale || 1.0}"><span class="val" id="vTextScale"></span></div>
     <div class="field"><label>${t('fullscreen')}</label>${menuBtn('fs', IC.fs + t('fullscreen'))}</div>
     ${window.Arena ? `<div class="field"><label>${t('a11y')}</label>${menuBtn('a11y', t('a11y'))}</div>` : ''}
     <div class="row" style="margin-top:14px">${menuBtn('setback', t('back'), 'primary')}</div></div>`);
@@ -5048,7 +5092,7 @@ function renderLadder() {
 }
 function renderVersus(m) {
   const [a, b] = m.specs;
-  const who = (sp, label, bandCol, side) => `<div class="who"><div class="swatch-wrap"><div class="swatch face" style="border-color:${bandCol}"><img src="assets/3d/yuz-${yuzOf(sp, side)}.webp" alt="" width="185" height="192"></div></div><b>${sp.name}</b><small class="style-badge">${label}</small>${statBars(sp)}</div>`;
+  const who = (sp, label, bandCol, side) => `<div class="who"><div class="swatch-wrap">${NOASSETS ? `<div class="swatch" style="background:${bandCol}"></div>` : `<div class="swatch face" style="border-color:${bandCol}"><img src="assets/3d/yuz-${yuzOf(sp, side)}.webp" alt="" width="185" height="192"></div>`}</div><b>${sp.name}</b><small class="style-badge">${label}</small>${statBars(sp)}</div>`;
   if (m.dyk === undefined) m.dyk = nextDyk();
   const cazFact = m.factIdx >= 0;
   $('#versusBox').innerHTML = `<h2>${m.title}</h2><p class="sub">${m.sub}</p><div class="row c" style="margin:0 0 2px"><span class="chip">${t('boutLen')}: <b>${m.limit || 90}${t('secs')}</b></span></div>
@@ -5063,7 +5107,7 @@ const DT = 1 / 60;
 const G = {
   screen: 'title', paused: false, versus: false, mode: 'demo', demo: true, match: null, cfg: null, humans: [false, false], brains: [null, null],
   quick: { style: 'strong', cls: 2, diff: 'normal' }, settingsFrom: 'title', talk: 0, excite: 0, shake: 0, slowT: 0, introT: 0, acc: 0, time: 0,
-  replay: null, rec: [], recN: 0, recOn: false, resultShown: false, ctxName: null, camX: 0, camDist: 8, fps: 0, assets: { mode: 'procedural+sprites', loaded: S3.loaded, failed: S3.failed, note: 'geometry and sounds are generated in code; chibi sprites and the sky come from assets/3d (see CREDITS.md)' },
+  replay: null, rec: [], recN: 0, recOn: false, resultShown: false, ctxName: null, camX: 0, camDist: 8, fps: 0, assets: { mode: NOASSETS ? 'procedural' : 'procedural+sprites', loaded: S3.loaded, failed: S3.failed, note: 'geometry and sounds are generated in code; chibi sprites and the sky come from assets/3d (see CREDITS.md)' },
   autoStats: { matches: 0, wins: 0, losses: 0, done: false, hows: {} }, lastStep: 0, demoRestart: 0, camT: 0, zoom: 1, ready: false, vsAuto: 0, coach: null
 };
 const REC_N = 120;
@@ -5081,7 +5125,7 @@ function setupMatch(cfg) {
   for (let i = 0; i < 2; i++) { M.f[i].rig = makeRig(cfg.specs[i], i); }
   G.match = M; G.humans = cfg.humans.slice();
   G.brains = [0, 1].map(i => G.humans[i] ? null : new Brain(Object.assign({}, cfg.specs[i], { level: cfg.levels[i] }), cfg.brainSeed ? cfg.brainSeed + i : (Math.random() * 1e6) | 0));
-  G.introT = 0; G.resultShown = false; G.replay = null; G.recN = 0; G.recOn = true; G.slowT = 0; G.acc = 0; G.excite = 0.2; G.ctxName = null;
+  G.introT = 0; G.resultShown = false; G.replay = null; G.recN = 0; G.recOn = true; G.slowT = 0; G.shake = 0; G.acc = 0; G.excite = 0.2; G.ctxName = null;
   edges[0].grab = edges[0].ctx = edges[1].grab = edges[1].ctx = 0;
   // snap cameras
   G.camX = 0; G.camDist = 7;
@@ -5090,11 +5134,11 @@ function setupMatch(cfg) {
   G.matchLogT = 0; G.coach = null; renderCoach(); oilClear();
 }
 function startMatch(cfg) {
-  G.demo = false; G.paused = false; G.mode = cfg.mode; G.versus = !!cfg.versus;
+  G.demo = false; G.paused = false; G.screen = 'play'; G.mode = cfg.mode; G.versus = !!cfg.versus;
   AU.init();
   setupMatch(cfg); G.vsAuto = 0;
   G.coach = cfg.coach && !store.coachDone ? { on: true, step: 0, pullT: 0, crouchT: 0 } : null; renderCoach();
-  showScreen(null); G.screen = 'play'; setHUD(true);
+  showScreen(null); G.screen = 'play'; setHUD(true); AU.resume();
   $('#hCls').textContent = cfg.clsName || ''; $('#hRound').textContent = cfg.roundName || '';
   $('#hintline').textContent = G.versus ? t('hint2') : t('hint1');
   MUS.intense = 1;
@@ -5122,9 +5166,11 @@ function startDemo() {
   G.match.start(); G.recOn = false; MUS.intense = 0;
 }
 function setHUD(on) {
-  $('#hud').hidden = !on;
-  $('#hud').classList.remove('rp', 'nofb');
+  const hud = $('#hud');
+  hud.hidden = !on;
+  hud.classList.remove('rp', 'nofb', 'tutOn', 'promptOn');
   $('#trainBadge').hidden = !on || G.mode !== 'training';
+  if (on) syncTopbarBottom();
 }
 
 // ---- first-bout coach: four steps that tick on real input; the bot never gets one
@@ -5225,11 +5271,20 @@ addEventListener('keydown', e => {
   } else if (c === 'Space' || c === 'Enter') { /* let focused buttons work */ }
 });
 addEventListener('keyup', e => keys.delete(e.code));
-addEventListener('blur', () => { keys.clear(); touch.mx = touch.up = touch.down = touch.pull = touch.push = 0; });
+let resetStick = () => {};
+function clearInput() {
+  keys.clear();
+  edges[0].grab = edges[0].ctx = edges[1].grab = edges[1].ctx = 0;
+  touch.mx = touch.up = touch.down = touch.pull = touch.push = 0;
+  resetStick();
+  document.querySelectorAll('#touch .tb.on').forEach(b => b.classList.remove('on'));
+}
+addEventListener('blur', clearInput);
 
 // touch controls
 (function () {
   const st = $('#stick'), knob = st.querySelector('i'); let pid = null;
+  resetStick = () => { pid = null; knob.style.transform = ''; };
   const upd = e => {
     const r = st.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = r.width / 2;
     let dx = (e.clientX - cx) / R, dy = (e.clientY - cy) / R; const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
@@ -5237,7 +5292,7 @@ addEventListener('blur', () => { keys.clear(); touch.mx = touch.up = touch.down 
     touch.mx = Math.abs(dx) > 0.28 ? Math.sign(dx) : 0; touch.down = dy > 0.45 ? 1 : 0; touch.up = dy < -0.45 ? 1 : 0;
   };
   st.addEventListener('pointerdown', e => { pid = e.pointerId; st.setPointerCapture(pid); upd(e); e.preventDefault(); });
-  st.addEventListener('pointermove', e => { if (e.pointerId === pid) upd(e); });
+  st.addEventListener('pointermove', e => { if (e.pointerId === pid && !G.paused) upd(e); });
   const end = e => { if (e.pointerId === pid) { pid = null; touch.mx = touch.up = touch.down = 0; knob.style.transform = ''; } };
   st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
   const hold = (id, key) => { const b = $(id); b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); touch[key] = 1; b.classList.add('on'); e.preventDefault(); }); const u = () => { touch[key] = 0; b.classList.remove('on'); }; b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); };
@@ -5247,8 +5302,13 @@ addEventListener('blur', () => { keys.clear(); touch.mx = touch.up = touch.down 
 
 // ============================================================ flow
 function togglePause() {
-  if (G.screen === 'play') { G.paused = true; G.screen = 'pause'; keys.clear(); showScreen('pause'); SCREENS.pause.querySelector('button').focus(); }
-  else if (G.screen === 'pause') { G.paused = false; G.screen = 'play'; showScreen(null); AU.resume(); }
+  if (G.screen === 'play') {
+    G.paused = true; G.screen = 'pause'; clearInput();
+    if (AU.ctx && AU.ctx.state === 'running') Promise.resolve(AU.ctx.suspend()).catch(() => {});
+    showScreen('pause'); SCREENS.pause.querySelector('button').focus();
+  } else if (G.screen === 'pause') {
+    G.paused = false; G.screen = 'play'; showScreen(null); AU.resume();
+  }
 }
 function toggleLang() { settings.lang = settings.lang === 'tr' ? 'en' : 'tr'; saveSettings(); rebuild(); }
 function syncSoundBtn() {
@@ -5266,10 +5326,12 @@ function rebuild() {
   const cur = G.screen, vis = Object.keys(SCREENS).filter(k => !SCREENS[k].hidden);
   buildScreens(); if (G.ready) { $('#loadBox').hidden = true; $('#bPlay').hidden = false; if ($('#bCont')) $('#bCont').hidden = false; }
   if (vis.includes('ladder')) renderLadder();
+  if (vis.includes('news')) $('#newsBox').innerHTML = newsHtml();
   for (const k of vis) if (SCREENS[k] && k !== 'versus' && k !== 'result' && k !== 'ending') SCREENS[k].hidden = false;
   if (vis.includes('versus') && G.pendingVersus) { renderVersus(G.pendingVersus); SCREENS.versus.hidden = false; }
   if (vis.includes('result') && G.lastResultFn) { G.lastResultFn(); SCREENS.result.hidden = false; }
   if (vis.includes('ending') && G.lastEndingFn) { G.lastEndingFn(); SCREENS.ending.hidden = false; }
+  if (G.coach && G.coach.on) renderCoach();
 }
 function careerSpecs() {
   const run = store.run;
@@ -5333,7 +5395,7 @@ function quickMatch() {
 }
 function versusMatch() {
   const a = makeSpec(t('p1'), 'balanced', 2, 0.72, '#2563EB', SKINS[0]), b = makeSpec(t('p2'), 'balanced', 2, 0.72, '#FACC15', SKINS[3]);
-  const cfg = { specs: [a, b], humans: [true, true], levels: [0.7, 0.7], mode: 'versus', versus: true, clsName: t('orta'), roundName: '1 v 1', title: t('versus'), sub: t('hint2') };
+  const cfg = { specs: [a, b], humans: [true, true], levels: [0.7, 0.7], mode: 'versus', versus: true, clsName: t('orta'), roundName: '1 v 1', title: t('versus'), sub: IS_TOUCH ? t('versusTouch') + ' · ' + t('hint2') : t('hint2') };
   G.pendingVersus = cfg; renderVersus(cfg); showScreen('versus');
 }
 // Daily challenge (arena-kit): the day's seed picks the class, rival, style, strength and both match seeds,
@@ -5359,7 +5421,7 @@ function trainingMatch() {
   startMatch(cfg);
 }
 function goTitle() {
-  G.paused = false; G.pendingVersus = null; $('#touch').hidden = true; setHUD(false); showScreen('title'); G.screen = 'title'; startDemo(); MUS.intense = 0;
+  G.paused = false; G.pendingVersus = null; clearInput(); $('#touch').hidden = true; setHUD(false); showScreen('title'); G.screen = 'title'; startDemo(); MUS.intense = 0;
   AU.resume();
   buildScreensKeep();
 }
@@ -5380,7 +5442,10 @@ function onAct(act, el) {
     case 'howback': SCREENS.howto.hidden = true; break;
     case 'movelist':
       G.movelistFrom = G.screen;
-      if (G.screen === 'play') G.paused = true;
+      if (G.screen === 'play') {
+        G.paused = true; clearInput();
+        if (AU.ctx && AU.ctx.state === 'running') Promise.resolve(AU.ctx.suspend()).catch(() => {});
+      }
       SCREENS.movelist.hidden = false;
       const bMlFirst = SCREENS.movelist.querySelector('button');
       if (bMlFirst) bMlFirst.focus();
@@ -5436,7 +5501,7 @@ scr.addEventListener('input', e => {
   if (id === 'sMaster') settings.master = +e.target.value;
   else if (id === 'sMusic') settings.music = +e.target.value;
   else if (id === 'sSfx') { settings.sfx = +e.target.value; AU.init(); AU.play('slap', 0.6); }
-  else if (id === 'sTextScale') { applyTextScale(+e.target.value); saveSettings(); const v = $('#vTextScale'); if (v) v.textContent = Math.round(settings.textScale * 100) + '%'; return; }
+  else if (id === 'sTextScale') { applyTextScale(+e.target.value, true); saveSettings(); const v = $('#vTextScale'); if (v) v.textContent = Math.round(settings.textScale * 100) + '%'; return; }
   else return;
   saveSettings(); AU.apply(); applyStaticText();
 });
@@ -5484,18 +5549,20 @@ function applyThrow(thrower, rival, type) {
   const f = (typeof thrower === 'object' && thrower) ? thrower : (M ? M.f[typeof thrower === 'number' ? thrower : 0] : null);
   const o = (typeof rival === 'object' && rival) ? rival : (f && M ? M.f[1 - f.id] : (M ? M.f[1] : null));
 
-  // 1. Trigger a short camera shake (scaled for reduced motion)
-  if (!RM) {
-    G.shake = Math.max(G.shake, 0.48);
-  } else {
-    G.shake = Math.max(G.shake, 0.15);
-  }
+  if (!G.demo) {
+    // 1. Trigger a short camera shake (scaled for reduced motion)
+    if (!RM) {
+      G.shake = Math.max(G.shake, 0.48);
+    } else {
+      G.shake = Math.max(G.shake, 0.15);
+    }
 
-  // 2. Play an audio thud via Web Audio API
-  if (AU) {
-    if (!AU.ctx) AU.init();
-    AU.play('thud', 1.25);
-    AU.play('whoosh', 0.6);
+    // 2. Play an audio thud via Web Audio API
+    if (AU) {
+      if (!AU.ctx) AU.init();
+      AU.play('thud', 1.25);
+      AU.play('whoosh', 0.6);
+    }
   }
 
   // 3. Flash the rival material emissive color briefly
@@ -5522,7 +5589,7 @@ function handleEvents(M) {
       case 'slip': snd('slip'); emitP(f.p.x, 1.1, f.p.z, 6, 2.6, '#f0cf6a', 0.19, 0.8, 7); emitP(mx, 0.9, mz, 6, 1.8, '#d9a441', 0.15, 0.7, 6); if (h && !G.demo) toast(t('tSlip'), 'bad'); say('slip'); break;
       case 'whiff': f.rig.whiffT = 0.25; f.rig.whiffSide = f.whiffSide; snd('whoosh', 0.3); break;
       case 'step': if ((stepTick++ & 1) === 0) snd('step', 0.7); emitP(f.p.x, 0.05, f.p.z, 2, 0.8, '#b9a87a', 0.18, 0.6, 2); break;
-      case 'trip': snd('whoosh', 0.7); snd('slap', 0.7); if (!G.demo) toast(t('tTrip'), 'info'); say('trip'); G.shake = Math.max(G.shake, 0.12); break;
+      case 'trip': snd('whoosh', 0.7); snd('slap', 0.7); if (!G.demo) { toast(t('tTrip'), 'info'); G.shake = Math.max(G.shake, 0.12); } say('trip'); break;
       case 'windup': snd('grunt'); if (!G.demo) { toast(t(e.type), 'info'); if (h && G.coach && G.coach.on && G.coach.step === 3) coachAdvance(); } break;
       case 'throw':
         applyThrow(f, o, e.type);
@@ -5533,12 +5600,12 @@ function handleEvents(M) {
         break;
       case 'fail': if (h && !G.demo) toast(t('tFail'), 'bad'); break;
       case 'lift': snd('gasp'); G.excite = Math.max(G.excite, 0.8); if (!G.demo) { toast(t('tLift'), 'good'); say('lift', true); } break;
-      case 'carrystep': snd('step'); G.shake = Math.max(G.shake, 0.1); if (!G.demo) toast(t('tStep') + ' ' + e.n + '/3', 'good'); if (e.n >= 3) say('carry', true); break;
+      case 'carrystep': snd('step'); if (!G.demo) { G.shake = Math.max(G.shake, 0.1); toast(t('tStep') + ' ' + e.n + '/3', 'good'); } if (e.n >= 3) say('carry', true); break;
       case 'drop': snd('thud', 0.6); if (!G.demo) toast(t('tDrop'), 'bad'); break;
       case 'knock': crowdFlash(3); G.excite = Math.max(G.excite, 0.7); if (!G.demo) { toast(t('tKnock') + e.pts, 'good'); say('knock'); } $('#hScore').textContent = ptsOf(M); break;
       case 'fall': snd('whoosh', 0.5); break;
       case 'fallback': G.slowT = 1.25; G.excite = 1; snd('gasp'); break;
-      case 'land': crowdFlash(5); snd('thud', e.kind === 'back' ? 1 : 0.7); G.shake = Math.max(G.shake, 0.35); emitP(f.p.x, 0.1, f.p.z, 10, 2.2, '#cdbd8a', 0.22, 0.8, 3); emitP(f.p.x, 0.3, f.p.z, 6, 2, '#d9a441', 0.14, 0.7, 6); break;
+      case 'land': crowdFlash(5); snd('thud', e.kind === 'back' ? 1 : 0.7); if (!G.demo) G.shake = Math.max(G.shake, 0.35); emitP(f.p.x, 0.1, f.p.z, 10, 2.2, '#cdbd8a', 0.22, 0.8, 3); emitP(f.p.x, 0.3, f.p.z, 6, 2, '#d9a441', 0.14, 0.7, 6); break;
       case 'kunde': G.excite = 0.8; if (!G.demo) { toast(t('tKunde'), 'good'); say('kunde', true); } break;
       case 'kundewin': G.slowT = 1.0; G.excite = 1; break;
       case 'escape': if (!G.demo) toast(t('tEscape'), 'info'); break;
@@ -5546,7 +5613,7 @@ function handleEvents(M) {
       case 'goldenGo': if (!G.demo) banner(t('go')); break;
       case 'tutStart': if (!G.demo) { if (isHuman(0) || isHuman(1)) toast(t('tutTitle'), 'info'); say('tutus'); snd('tick'); } break;
       case 'tutTell': case 'tutFlip': if (!G.demo && isHuman(1 - e.w)) snd('tick', e.t === 'tutFlip' ? 0.9 : 0.5); break;
-      case 'tutCounter': snd('slap'); G.excite = Math.max(G.excite, 0.8); if (!RM) G.shake = Math.max(G.shake, 0.15); emitP(mx, 1.1, mz, 6, 2, '#f5d78a', 0.16, 0.6, 5);
+      case 'tutCounter': snd('slap'); G.excite = Math.max(G.excite, 0.8); if (!RM && !G.demo) G.shake = Math.max(G.shake, 0.15); emitP(mx, 1.1, mz, 6, 2, '#f5d78a', 0.16, 0.6, 5);
         if (!G.demo) { if (h) toast(t(e.feint ? 'tFeintRead' : 'tCounter'), 'good'); else if (isHuman(e.att)) toast(t('tCountered'), 'bad'); say('counter', true); } break;
       case 'tutWrong': if (!G.demo) { if (h) toast(t(e.feinted ? 'tFeinted' : 'tWrong'), 'bad'); else if (isHuman(e.att) && e.feinted) toast(t('tFeintOk'), 'good'); } break;
       case 'end': G.excite = 1; crowdFlash(10); if (!G.demo) { snd('cheer'); const how = e.how; if (how === 'points' || how === 'judges' || how === 'golden') say('points', true, f.name); else say('win', true, f.name); } break;
@@ -5655,7 +5722,7 @@ function showResult() {
       else btns.push(menuBtn('retry', t('retry'), 'primary'));
       btns.push(menuBtn('quit', t('menu')));
     } else btns.push(menuBtn('rematch', t('rematch'), 'primary'), menuBtn('quit', t('menu')));
-    $('#resultBox').innerHTML = `<img class="res-fig" src="assets/3d/${youWin === false ? 'figur-kayan' : 'figur-kemer'}.webp" alt="" width="${youWin === false ? 321 : 274}" height="360"><div class="how">${t(howName(R.how))}</div><h2 style="color:${youWin === false ? 'var(--red)' : 'var(--gold-light)'}">${title}</h2>
+    $('#resultBox').innerHTML = `${NOASSETS ? '' : `<img class="res-fig" src="assets/3d/${youWin === false ? 'figur-kayan' : 'figur-kemer'}.webp" alt="" width="${youWin === false ? 321 : 274}" height="360">`}<div class="how">${t(howName(R.how))}</div><h2 style="color:${youWin === false ? 'var(--red)' : 'var(--gold-light)'}">${title}</h2>
       ${promoted ? `<div class="newrec">${promoted}</div>` : ''}${newRec ? `<div class="newrec">${t('newRecord')}</div>` : ''}
       <div class="kv"><div><b>${fmtTime(M.total)}</b><small>${t('time')}</small></div><div><b>${M.f[0].score} – ${M.f[1].score}</b><small>${t('points')}</small></div><div><b>${t(howName(R.how))}</b><small>${t('moves')}</small></div></div>
       ${newAch.length ? `<div class="newrec">★ ${t('achNew')}${newAch.map(i => t('ach_' + i)).join(', ')}</div>` : ''}
@@ -5673,7 +5740,8 @@ function showResult() {
 function arenaLinks() {
   if (!window.Arena) return '';
   const others = Arena.games.filter(g => g !== 'kirkpinar'), other = others[(Date.now() / 60000 | 0) % others.length];
-  return `<div class="row c" style="margin-top:8px">${menuBtn('share', t('share'))}<a class="btn" id="bOther" style="text-decoration:none" href="https://furkiozknn.github.io/${other}/" target="_blank" rel="noopener">${t('anotherGame')}</a></div>`;
+  const otherBtn = onPortal() ? '' : `<a class="btn" id="bOther" style="text-decoration:none" href="https://furkiozknn.github.io/${other}/" target="_blank" rel="noopener">${t('anotherGame')}</a>`;
+  return `<div class="row c" style="margin-top:8px">${menuBtn('share', t('share'))}${otherBtn}</div>`;
 }
 function arenaResult(youWin, endGame) {
   const out = { streak: '', links: '' };
@@ -5699,7 +5767,7 @@ function arenaResult(youWin, endGame) {
 function showEnding() {
   AU.init(); AU.play('fanfare'); AU.play('cheer');
   G.lastEndingFn = () => {
-    $('#endingBox').innerHTML = `<img class="end-fig" src="assets/3d/figur-kemer.webp" alt="" width="274" height="360"><div style="width:min(70vw,240px);margin:0 auto 8px">${beltSvg(store.belt.kept)}</div><h2 style="font-size:40px">${t('endTitle')}</h2><p class="sub">${t('endSub')}</p>${beltHallHtml(store.belt.streak)}<div class="kv"><div><b>${store.best.titles}</b><small>${t('endTitles')}</small></div><div><b>${store.best.wins}</b><small>${t('bestWins')}</small></div></div><div class="row c">${menuBtn('title', t('menu'), 'primary')}</div>${arenaLinks()}`;
+    $('#endingBox').innerHTML = `${NOASSETS ? '' : '<img class="end-fig" src="assets/3d/figur-kemer.webp" alt="" width="274" height="360">'}<div style="width:min(70vw,240px);margin:0 auto 8px">${beltSvg(store.belt.kept)}</div><h2 style="font-size:40px">${t('endTitle')}</h2><p class="sub">${t('endSub')}</p>${beltHallHtml(store.belt.streak)}<div class="kv"><div><b>${store.best.titles}</b><small>${t('endTitles')}</small></div><div><b>${store.best.wins}</b><small>${t('bestWins')}</small></div></div><div class="row c">${menuBtn('title', t('menu'), 'primary')}</div>${arenaLinks()}`;
   };
   if (window.Arena) G.shareData = { title: 'Kırkpınar · ' + t('endTitle'), lines: [t('shareTitle').replace('{n}', store.best.wins), t('endTitles') + ': ' + store.best.titles], url: 'https://furkiozknn.github.io/kirkpinar/' };
   G.lastEndingFn(); showScreen('ending'); G.screen = 'ending'; startConfetti(); say('win', true, G.cfg.specs[0].name); $('#hud').classList.add('nofb');
@@ -5760,18 +5828,36 @@ function projectCoords(x, y, z, out) {
   out.visible = _pv.z < 1;
   return out;
 }
+let uiDirty = false, topbarBottom = 68;
+function syncTopbarBottom() {
+  const tb = $('#hud .topbar');
+  if (!tb) return;
+  const b = tb.getBoundingClientRect().bottom;
+  if (b > 0) {
+    topbarBottom = Math.round(b);
+    document.documentElement.style.setProperty('--tbb', topbarBottom + 'px');
+  }
+}
+{ const tb = $('#hud .topbar'); if (tb && window.ResizeObserver) new ResizeObserver(syncTopbarBottom).observe(tb); }
 function renderCanvasUI(dt, nowS) {
   if (!ctxUI || !canvasUI) return;
-  ctxUI.clearRect(0, 0, innerWidth, innerHeight);
-
   const ts = settings.textScale || 1.0;
   const cb = settings.colorBlind || 'off';
   const M = G.match;
+  const hudOn = G.screen === 'play' && !$('#hud').hidden;
+  const drawBadge = cb !== 'off' && hudOn;
+  const drawRings = !!(M && hudOn && M.phase === 'play');
+  if (!drawBadge && !drawRings) {
+    if (uiDirty) { ctxUI.clearRect(0, 0, innerWidth, innerHeight); uiDirty = false; }
+    return;
+  }
+  ctxUI.clearRect(0, 0, innerWidth, innerHeight);
+  uiDirty = true;
 
   // 1. Accessibility mode indicator badge when color-blind mode is active
-  if (cb !== 'off' && G.screen === 'play' && !$('#hud').hidden) {
+  if (drawBadge) {
     ctxUI.save();
-    const label = cb === 'deuteranopia' ? 'DEUTERANOPIA' : 'PROTANOPIA';
+    const label = (cb === 'deuteranopia' ? t('cbDeut') : t('cbProt')).toLocaleUpperCase(settings.lang === 'tr' ? 'tr-TR' : 'en-US');
     const badgeColor = cb === 'deuteranopia' ? '#d4bb60' : '#488e9e';
     const fontSize = Math.round(11 * ts);
     ctxUI.font = `700 ${fontSize}px sans-serif`;
@@ -5779,7 +5865,7 @@ function renderCanvasUI(dt, nowS) {
     const padX = Math.round(8 * ts), padY = Math.round(4 * ts);
     const badgeW = textW + padX * 2, badgeH = fontSize + padY * 2;
     const badgeX = Math.round(innerWidth / 2 - badgeW / 2);
-    const badgeY = Math.round(52 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sa-t')) || 0));
+    const badgeY = Math.round(topbarBottom + (innerWidth <= 760 ? 68 : 6));
 
     ctxUI.fillStyle = 'rgba(18, 12, 6, 0.84)';
     ctxUI.strokeStyle = badgeColor;
@@ -5796,7 +5882,7 @@ function renderCanvasUI(dt, nowS) {
   }
 
   // 2. In-bout dynamic canvas reticles around wrestlers
-  if (M && G.screen === 'play' && !$('#hud').hidden && M.phase === 'play') {
+  if (drawRings) {
     ctxUI.save();
     for (let i = 0; i < 2; i++) {
       const f = M.f[i];
@@ -5805,7 +5891,7 @@ function renderCanvasUI(dt, nowS) {
       const pt = i === 0 ? _uiPt0 : _uiPt1;
       if (!pt.visible || pt.x < -100 || pt.x > innerWidth + 100 || pt.y < -100 || pt.y > innerHeight + 100) continue;
 
-      const ringR = 24 * (f.spec ? f.spec.scale || 1 : 1);
+      const ringR = 24 * (f.s ? f.s.scale || 1 : 1);
       let ringCol;
       if (cb === 'deuteranopia') {
         ringCol = i === 0 ? 'rgba(56, 189, 248, 0.55)' : 'rgba(212, 187, 96, 0.55)';
@@ -5866,6 +5952,7 @@ function updateHUD() {
   const p1 = prompt1, p2 = prompt2, vs = G.versus;
   p1.classList.toggle('v', vs);
   const h0 = M.f[0].hint && isHuman(0) && M.phase === 'play', h1 = M.f[1].hint && isHuman(1) && M.phase === 'play';
+  $('#hud').classList.toggle('promptOn', !!(h0 || h1));
   p1.classList.toggle('on', !!h0); if (h0) { $('#pTxt').textContent = t(M.f[0].hint); $('#pKey').textContent = IS_TOUCH && !G.versus ? t('bMove') : 'R'; }
   prompt2.style.opacity = h1 ? 1 : 0; prompt2.style.transform = h1 ? 'translateX(-50%) scale(1)' : 'translateX(-50%) scale(.9)'; if (h1) { $('#pTxt2').textContent = t(M.f[1].hint); $('#pKey2').textContent = 'Enter'; }
   if (!vs) prompt2.style.opacity = 0;
@@ -5874,8 +5961,10 @@ function updateHUD() {
 const TUT_KEYS = [['G', 'H'], ['L', ';']];
 function renderTut(M) {
   const T = M.tut;
+  let anyOn = false;
   for (let i = 0; i < 2; i++) {
     const el = $('#tut' + i), on = !!T && isHuman(i) && M.phase === 'play';
+    if (on) anyOn = true;
     if (el.hidden !== !on) el.hidden = !on;
     if (!on) continue;
     const f = M.f[i], o = M.f[1 - i], att = T.att === i, W = M.tutW(f);
@@ -5898,6 +5987,18 @@ function renderTut(M) {
     }
     el.querySelector('.tbar i').style.width = (T.ph === 'tell' ? clamp(1 - T.t / T.tellT, 0, 1) * 100 : 0) + '%';
     set('.hist small', t('tutHist')); set('.hist span', o.tutHist.slice(-4).map(d => d < 0 ? '←' : '→').join(' '));
+  }
+  $('#hud').classList.toggle('tutOn', anyOn);
+  const bPull = $('#tbPull'), bPush = $('#tbPush');
+  if (bPull && bPush) {
+    const t0 = !!T && isHuman(0) && !G.versus && M.phase === 'play';
+    const tell = t0 && T.ph === 'tell' ? T.shown : 0;
+    const mine = t0 && T.ph === 'tell' ? (T.att === 0 ? T.act : T.read) : 0;
+    for (const [b, d] of [[bPull, -1], [bPush, 1]]) {
+      b.classList.toggle('tut-tell', t0 && tell === d && !T.flipped);
+      b.classList.toggle('tut-feint', t0 && tell === d && T.flipped);
+      b.classList.toggle('tut-read', t0 && mine === d);
+    }
   }
 }
 function recordFrame() {
@@ -6003,6 +6104,7 @@ function resize() {
       ctxUI.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
   }
+  syncTopbarBottom();
 }
 
 // ============================================================ auto bot (self test)
@@ -6033,7 +6135,7 @@ function autoDriver() {
 // ============================================================ boot
 function boot() {
   settings.quality = settings.quality === 'high' ? 'high' : 'low';
-  applyTextScale(settings.textScale || 1.0);
+  applyTextScale(settings.textScale || 1.0, false);
   buildScreens(); resize(); applyQuality(); syncSoundBtn();
   applyColorBlind(settings.colorBlind || 'off');
   showScreen('title');
@@ -6042,8 +6144,8 @@ function boot() {
   const adv = (label) => { step++; const b = bar(); if (b) b.style.width = Math.round(step / N * 100) + '%'; const lt = $('#loadTxt'); if (lt) lt.textContent = t('loading') + ' ' + step + '/' + N; };
   adv(); // world built
   requestAnimationFrame(() => {
-    try { renderer.compile(scene, camera); } catch (e) { /* compiled lazily instead */ }
     if (window.ArenaCore) ArenaCore.kabuk.onceDerle(renderer, scene, camera); // shader warm-up (Intel: no parallel compile)
+    else { try { renderer.compile(scene, camera); } catch (e) { /* compiled lazily instead */ } }
     adv();
     setTimeout(() => {
       adv(); G.ready = true; const lb = $('#loadBox'); if (lb) lb.hidden = true; const p = $('#bPlay'); if (p) { p.hidden = false; } const c = $('#bCont'); if (c) c.hidden = false;
@@ -6062,13 +6164,13 @@ function boot() {
     continueCareer, playCareer,
     get career() { return store.career || (store.run ? { class: store.run.class, boutIndex: store.run.boutIndex, wins: store.run.wins, losses: store.run.losses } : null); },
     setColorBlind: applyColorBlind,
-    setTextScale: (s) => { applyTextScale(s); saveSettings(); applyStaticText(); },
+    setTextScale: (s) => { applyTextScale(s, true); saveSettings(); applyStaticText(); },
     get colorBlind() { return settings.colorBlind || 'off'; },
     get textScale() { return settings.textScale || 1.0; },
     canvasUI,
     get state() { const M = G.match; return M ? { phase: M.phase, clock: M.clock, limit: M.limit, limits: CLASS_LIMIT, golden: M.golden, score: [M.f[0].score, M.f[1].score], states: M.f.map(f => f.state), bal: M.f.map(f => +f.bal.toFixed(2)), sta: M.f.map(f => +f.sta.toFixed(2)), result: M.result, tut: M.tut ? { att: M.tut.att, ph: M.tut.ph, beat: M.tut.beat, shown: M.tut.shown, flipped: M.tut.flipped, read: M.tut.read } : null, tutStats: Object.assign({}, M.stats), reads: M.f.map(f => f.reads), training: !!M.training } : null; },
     get screen() { return G.screen; }, get fps() { return G.fps; }, get drawCalls() { return renderer.info.render.calls; }, get triangles() { return renderer.info.render.triangles; },
-    assets: G.assets, auto: G.autoStats, G, store, version: '2.0', get coach() { return G.coach; }, get belt() { return store.belt; }, get reducedMotion() { return RM; }, limits: CLASS_LIMIT, facts: FACTS.length, get errors() { return window.__errs || []; }, quality: () => settings.quality, humans: G.humans, scene,
+    assets: G.assets, auto: G.autoStats, G, store, version: '2.1.1', get coach() { return G.coach; }, get belt() { return store.belt; }, get reducedMotion() { return RM; }, limits: CLASS_LIMIT, facts: FACTS.length, get errors() { return window.__errs || []; }, quality: () => settings.quality, humans: G.humans, scene,
     stil3d: S3, startTraining: trainingMatch, openMoveList: () => onAct('movelist'), get training() { return !!(G.match && G.match.training); }
   };
 }
