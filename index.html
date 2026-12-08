@@ -641,6 +641,22 @@ svg { display: block; }
 .tutp .tbar i { display: block; height: 100%; background: var(--gold); }
 .tutp .hist { margin-top: 5px; font-size: 12px; color: var(--ink2); display: flex; gap: 6px; align-items: center; min-height: 16px; }
 .tutp .hist span { letter-spacing: 3px; color: var(--gold-light); font-weight: 800; }
+/* v2.2: kayma uyarisi (isaretci altin bolgenin disinda, el kayacak) ve gunluk hedefler */
+.tutp .band.warn { border-color: var(--red); box-shadow: inset 0 0 0 3px var(--red); animation: tutWarn 0.3s steps(2) infinite; }
+@keyframes tutWarn { 50% { box-shadow: inset 0 0 0 3px rgba(255, 120, 90, 0.35); } }
+@media (prefers-reduced-motion: reduce) { .tutp .band.warn { animation: none; } }
+html[data-arena-reduced-motion] .tutp .band.warn { animation: none; }
+.goals { margin: 10px 0; padding: 10px 12px; border-radius: 4px; background: rgba(20, 13, 6, 0.8); border: 1.5px solid var(--gold); text-align: left; }
+.goals-h { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+.goal { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 3px 0; color: var(--ink2); }
+.goal.ok { color: #d8f0b0; }
+.goal em { font-style: normal; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.goal.fresh { animation: goalPop 0.6s ease-out 1; }
+@keyframes goalPop { 0% { transform: scale(1.05); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .goal.fresh { animation: none; } }
+html[data-arena-reduced-motion] .goal.fresh { animation: none; }
+.goals-s { margin-top: 4px; font-size: 12.5px; color: var(--ink2); }
+@media (max-height: 520px) { #goalsLine { display: none; } }
 @keyframes tutFk { 50% { background: rgba(176, 73, 47, 0.35); } }
 @media (prefers-reduced-motion: reduce) {
   /* a feint is shown with stripes instead of a flicker */
@@ -3545,6 +3561,8 @@ const AU = {
       case 'whistle': this.tone(2350, 0.3, 'sine', 0.2, 2600); this.tone(2380, 0.3, 'sine', 0.12, 2650, c.currentTime + 0.32); break;
       case 'ui': this.tone(620, 0.07, 'triangle', 0.18, 760); break;
       case 'tick': this.tone(900, 0.04, 'square', 0.06); break;
+      case 'warn': this.tone(320, 0.09, 'sawtooth', 0.09 * k, 230); break;
+      case 'goal': this.tone(659, 0.1, 'triangle', 0.18 * k); this.tone(880, 0.1, 'triangle', 0.18 * k, 0, c.currentTime + 0.09); this.tone(1175, 0.22, 'triangle', 0.18 * k, 0, c.currentTime + 0.18); break;
       case 'ok': this.tone(523, 0.12, 'triangle', 0.2); this.tone(784, 0.18, 'triangle', 0.2, 0, c.currentTime + 0.1); break;
       case 'cheer': {
         const t = c.currentTime; const s = c.createBufferSource(); s.buffer = this.noise; s.loop = true;
@@ -4660,7 +4678,7 @@ const TX = {
     helpD: 'Tutuş Dengesi: iki taraf birbirini tutunca iki bant çıkar. Sol / sağ ile işaretçiyi altın bölgede tut; yağ bölgeyi daraltır. Rakip yüklenirken oku: çekecekse Çek, itecekse İt. Doğru okuma karşı hamle, yanlış okuma kayma. Yanıp sönen bant aldatmadır; erken okuyan daha sert karşılar ama aldatılabilir.',
     oilLim: 'yağ sınırı', beltYear: 'Yıl {n} / 3', beltKept: 'Kemer kalıcı olarak senin', beltHall: 'Kemer salonu', abandonWarn: 'Devam eden kariyeri bırakmak kemer serisini sıfırlar.',
     a11y: 'Erişilebilirlik', share: 'Paylaş', anotherGame: 'Başka oyun', daily: 'Günün Meydan Okuması', dailyD: 'Herkese aynı rakip, sıklet ve tutuş; günde bir yeni eşleşme.',
-    streakLine: 'Seri {s} gün · en iyi {b}', dailyDone: 'bugün tamam', shareWin: 'Kazandım: {how} · {time} · {pts}', shareLose: 'Kaybettim: {how} · {time} · {pts}', shareTitle: 'Başpehlivan oldum · {n} galibiyet',
+    streakLine: 'Seri {s} gün · en iyi {b}', dailyDone: 'bugün tamam', goalsTitle: 'Günlük hedefler', goalsAll: 'Bugünün tüm hedefleri tamam!', goalDone: 'Hedef tamam: ', statsTitle: 'İstatistikler (bu cihazda)', stBouts: 'Maç', stThrows: 'Atış', stReads: 'Doğru okuma', matchStats: 'Bu maç', goal_win2: '2 maç kazan', goal_bouts3: '3 maç oyna', goal_throw3: '3 atış yap', goal_read2: 'Tutuşta 2 kez doğru oku', goal_fast1: '40 sn altında kazan', goal_pts8: 'Toplam 8 puan topla', shareWin: 'Kazandım: {how} · {time} · {pts}', shareLose: 'Kaybettim: {how} · {time} · {pts}', shareTitle: 'Başpehlivan oldum · {n} galibiyet',
     newsBtn: 'Yenilikler · Rozetler', newsTitle: 'Yenilikler', newsVer: 'Sürüm 2.1.1 · Aralık 2026', badgesTitle: 'Rozetler', recordsTitle: 'Rekorlar (bu cihazda)', moreGames: 'Diğer oyunlar', achNew: 'Yeni rozet: ', locked: 'Kilitli', recWins: 'Galibiyet', recTitles: 'Başpehlivanlık', recFast: 'En hızlı galibiyet', recStreak: 'Üst üste galibiyet',
     nw1: 'Rozetler: ilk galibiyet, künde, yere çalma, günün pehlivanı ve altın kemer gibi 9 rozet; bu cihazda saklanır.', nw2: 'Rekorlar bu pencerede: galibiyet, başpehlivanlık, en hızlı galibiyet ve üst üste galibiyet.', nw3: 'Başlık ekranında sürüm etiketi ve "Diğer oyunlar" bağlantısı.', nw4: 'Azaltılmış hareket açıkken bitiş konfetisi artık çıkmıyor.', nw5: 'Sayfa: Türkçe açıklama, paylaşım kartı, simge, tema rengi ve 404 sayfası.',
     ach_first: 'İlk Galibiyet', ach_firstD: 'Bir güreşi kazan.', ach_fast: 'Şimşek', ach_fastD: '25 saniyede ya da daha kısa sürede kazan.', ach_kunde: 'Künde Ustası', ach_kundeD: 'Rakibi künde ile yen.', ach_throw: 'Yere Çalan', ach_throwD: 'Yere çalarak ya da taşıyarak kazan.', ach_streak3: 'Üçleme', ach_streak3D: 'Üst üste 3 güreş kazan.', ach_daily: 'Günün Pehlivanı', ach_dailyD: 'Günün meydan okumasını kazan.', ach_ten: 'On Galibiyet', ach_tenD: 'Toplam 10 güreş kazan.', ach_title: 'Başpehlivan', ach_titleD: 'Kariyeri bitir.', ach_belt: 'Altın Kemer', ach_beltD: 'Kemeri kalıcı olarak kazan.',
@@ -4727,7 +4745,7 @@ const TX = {
     helpD: 'Grip Balance: when both wrestlers hold each other, two bands appear. Keep the marker in the gold zone with left / right; oil narrows the zone. Read the rival as he loads up: Pull if he will pull, Push if he will push. A right read is a counter, a wrong read is a slip. A flickering band is a feint; an early read hits harder but can be fooled.',
     oilLim: 'oil limit', beltYear: 'Year {n} of 3', beltKept: 'Belt kept for good', beltHall: 'Belt hall', abandonWarn: 'Abandoning a run in progress resets your belt streak.',
     a11y: 'Accessibility', share: 'Share', anotherGame: 'Another game', daily: 'Daily challenge', dailyD: 'Same rival, class and grip for everyone; a new pairing every day.',
-    streakLine: 'Streak {s} · best {b}', dailyDone: 'done today', shareWin: 'Won: {how} · {time} · {pts}', shareLose: 'Lost: {how} · {time} · {pts}', shareTitle: 'Became Başpehlivan · {n} wins',
+    streakLine: 'Streak {s} · best {b}', dailyDone: 'done today', goalsTitle: 'Daily goals', goalsAll: "All of today's goals are done!", goalDone: 'Goal done: ', statsTitle: 'Stats (on this device)', stBouts: 'Bouts', stThrows: 'Throws', stReads: 'Correct reads', matchStats: 'This bout', goal_win2: 'Win 2 bouts', goal_bouts3: 'Play 3 bouts', goal_throw3: 'Land 3 throws', goal_read2: 'Read the grip right 2 times', goal_fast1: 'Win in under 40 s', goal_pts8: 'Score 8 points in total', shareWin: 'Won: {how} · {time} · {pts}', shareLose: 'Lost: {how} · {time} · {pts}', shareTitle: 'Became Başpehlivan · {n} wins',
     newsBtn: "What's new · Badges", newsTitle: "What's new", newsVer: 'Version 2.1.1 · December 2026', badgesTitle: 'Badges', recordsTitle: 'Records (on this device)', moreGames: 'More games', achNew: 'New badge: ', locked: 'Locked', recWins: 'Wins', recTitles: 'Titles', recFast: 'Fastest win', recStreak: 'Win streak',
     nw1: 'Badges: 9 badges such as first win, künde, slam, daily champion and the golden belt, kept on this device.', nw2: 'Records in this window: wins, titles, fastest win and win streak.', nw3: 'A version tag on the title screen and a "More games" link.', nw4: 'The ending confetti no longer plays when reduced motion is on.', nw5: 'Page: description, share card, icon, theme colour and a 404 page.',
     ach_first: 'First Win', ach_firstD: 'Win a bout.', ach_fast: 'Lightning', ach_fastD: 'Win in 25 seconds or less.', ach_kunde: 'Künde Master', ach_kundeD: 'Win by künde.', ach_throw: 'The Slammer', ach_throwD: 'Win by a slam or a carry.', ach_streak3: 'Hat-trick', ach_streak3D: 'Win 3 bouts in a row.', ach_daily: "Day's Pehlivan", ach_dailyD: 'Win the daily challenge.', ach_ten: 'Ten Wins', ach_tenD: 'Win 10 bouts in total.', ach_title: 'Başpehlivan', ach_titleD: 'Finish the career.', ach_belt: 'Golden Belt', ach_beltD: 'Keep the belt for good.',
@@ -4916,6 +4934,8 @@ function say(key, force, nameArg) {
   const el = $('#subs'); el.innerHTML = '<div class="cazgir-speech">' + CAZGIR_MINI + '<div><small>' + t('cazgir') + '</small>' + (settings.lang === 'tr' ? line[0] : line[1]) + '</div></div>';
   G.talk = 1; clearTimeout(subTimer); subTimer = setTimeout(() => { el.innerHTML = ''; G.talk = 0; }, key === 'fact' ? 6500 : 3800);
 }
+// v2.2: dokunsal geri bildirim (Arena ayarlarindaki "titresim" kapaliysa sessizce yok sayar); demo, duraklatma ve ?auto'da yok
+function buzz(p) { if (G.demo || AUTO || G.paused || (window.Arena && Arena.settings && Arena.settings.vibration === false) || !navigator.vibrate) return; try { navigator.vibrate(p); } catch (e) { /* haptics unavailable */ } }
 function banner(text) { const b = $('#banner'); b.textContent = text; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); }
 
 function statBars(sp) {
@@ -4947,6 +4967,56 @@ function checkAch(youWin, M, R, cfg, endGame) {
   LS.set('arena.kirkpinar.ach', ach);
   return now;
 }
+// ---- v2.2 gunluk hedefler + toplam istatistik: yalniz yeni anahtar arena.kirkpinar.goals; simulasyon/denge/RNG'ye dokunmaz
+const matchThrows = (M, w) => (M.f[0].throws || 0) + (w && M.result && M.result.how === 'slam' ? 1 : 0);
+const GOAL_DEFS = [
+  { id: 'win2', n: 2, get: (M, w) => w ? 1 : 0 },
+  { id: 'bouts3', n: 3, get: () => 1 },
+  { id: 'throw3', n: 3, get: (M, w) => matchThrows(M, w) },
+  { id: 'read2', n: 2, get: M => M.f[0].reads || 0 },
+  { id: 'fast1', n: 1, get: (M, w) => w && M.total <= 40 ? 1 : 0 },
+  { id: 'pts8', n: 8, get: M => M.f[0].score || 0 }
+];
+const isPlainObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const rawGoals = LS.get('arena.kirkpinar.goals', null);
+const goals = Object.assign({ day: 0, prog: {}, done: {} }, isPlainObj(rawGoals) ? rawGoals : {});
+goals.day = Number.isFinite(goals.day) ? goals.day : 0;
+goals.prog = isPlainObj(goals.prog) ? goals.prog : {};
+goals.done = isPlainObj(goals.done) ? goals.done : {};
+const rawTot = isPlainObj(goals.tot) ? goals.tot : {};
+goals.tot = { bouts: +rawTot.bouts || 0, wins: +rawTot.wins || 0, throws: +rawTot.throws || 0, reads: +rawTot.reads || 0 };
+// ayni UTC gunu herkese ayni 3 hedef (0,1,3 farkli indeks); gun degisince ilerleme sifirlanir
+function goalList() {
+  const d = Math.floor(Date.now() / 864e5);
+  if (goals.day !== d) { goals.day = d; goals.prog = {}; goals.done = {}; }
+  return [0, 1, 3].map(k => GOAL_DEFS[(d + k) % GOAL_DEFS.length]);
+}
+const goalsEligible = cfg => !AUTO && !G.versus && !cfg.training && cfg.mode !== 'training';
+function goalsRecord(youWin, M, cfg) {
+  if (!goalsEligible(cfg)) return [];
+  const list = goalList(), now = [];
+  goals.tot.bouts++; if (youWin) goals.tot.wins++; goals.tot.throws += matchThrows(M, youWin); goals.tot.reads += M.f[0].reads || 0;
+  for (const g of list) {
+    if (goals.done[g.id]) continue;
+    const p = Math.min(g.n, (+goals.prog[g.id] || 0) + g.get(M, youWin));
+    goals.prog[g.id] = p;
+    if (p >= g.n) { goals.done[g.id] = 1; now.push(g.id); }
+  }
+  LS.set('arena.kirkpinar.goals', goals);
+  return now;
+}
+const goalsDoneN = () => goalList().filter(g => goals.done[g.id]).length;
+function goalsLineText() {
+  const list = goalList(), n = goalsDoneN(), nxt = list.find(g => !goals.done[g.id]);
+  return t('goalsTitle') + ': ' + n + '/' + list.length + (nxt ? ' · ' + t('goal_' + nxt.id) : ' ✔');
+}
+function goalsHtml(fresh) {
+  const list = goalList();
+  return `<div class="goals"><div class="goals-h">${t('goalsTitle')} ${goalsDoneN()}/${list.length}</div>${list.map(g => {
+    const ok = !!goals.done[g.id];
+    return `<div class="goal${ok ? ' ok' : ''}${fresh && fresh.includes(g.id) ? ' fresh' : ''}"><span>${ok ? '✔' : '○'} ${t('goal_' + g.id)}</span><em>${Math.max(0, Math.min(+goals.prog[g.id] || 0, g.n))}/${g.n}</em></div>`;
+  }).join('')}</div>`;
+}
 const onPortal = () => !!(window.Arena && Arena.portal && Arena.portal.name !== 'none');
 function newsHtml() {
   const b = store.best, got = ach.got || {}, n = ACH_IDS.filter(i => got[i]).length;
@@ -4954,8 +5024,11 @@ function newsHtml() {
     <ul class="sub" style="margin:0 0 12px;padding-left:20px">${[1, 2, 3, 4, 5].map(i => '<li>' + t('nw' + i) + '</li>').join('')}</ul>
     <div class="move-cat-title">${t('badgesTitle')} ${n}/${ACH_IDS.length}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:12px">${ACH_IDS.map(i => `<div class="move-card" style="opacity:${got[i] ? 1 : 0.55}"><div class="move-name">${got[i] ? '★ ' : '☆ '}${t('ach_' + i)}</div><div class="move-cond">${got[i] ? t('ach_' + i + 'D') : t('locked') + ' · ' + t('ach_' + i + 'D')}</div></div>`).join('')}</div>
+    ${goalsHtml()}
     <div class="move-cat-title">${t('recordsTitle')}</div>
     <div class="kv"><div><b>${b.wins || 0}</b><small>${t('recWins')}</small></div><div><b>${b.titles || 0}</b><small>${t('recTitles')}</small></div><div><b>${b.fastest ? fmtTime(b.fastest) : '–'}</b><small>${t('recFast')}</small></div><div><b>${ach.bestStreak || 0}</b><small>${t('recStreak')}</small></div></div>
+    <div class="move-cat-title">${t('statsTitle')}</div>
+    <div class="kv"><div><b>${goals.tot.bouts}</b><small>${t('stBouts')}</small></div><div><b>${goals.tot.throws}</b><small>${t('stThrows')}</small></div><div><b>${goals.tot.reads}</b><small>${t('stReads')}</small></div></div>
     <div class="row" style="margin-top:12px">${menuBtn('newsback', t('back'), 'primary')}${onPortal() ? '' : `<a class="btn" id="bHub" style="text-decoration:none" href="https://furkiozknn.github.io/" target="_blank" rel="noopener">${t('moreGames')}</a>`}</div>`;
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && SCREENS.news && !SCREENS.news.hidden) { SCREENS.news.hidden = true; e.stopPropagation(); e.preventDefault(); } }, true);
@@ -4972,7 +5045,7 @@ function buildScreens() {
     ${menuBtn(hasCareer ? 'continueCareer' : 'play', hasCareer ? t('continueCareer') : t('play'), 'primary', 'id="bPlay" hidden')}${store.run ? menuBtn('continue', t('cont'), 'gold', 'id="bCont" hidden') : ''}
     <div class="row">${menuBtn('mode', t('more'), '', 'id="bMore"')}${menuBtn('training', t('training'), '', 'id="bTrainTitle"')}</div>
     <div class="row">${menuBtn('howto', t('howto'))}${menuBtn('settings', t('settings'))}</div>
-    <div class="row">${menuBtn('news', t('newsBtn'))}${menuBtn('lang', t('lang'))}</div></div><div class="dykline" id="loadDyk">${dykHtml(dykN % FACTS.length)}</div><div class="best">${bestTxt}</div></div>
+    <div class="row">${menuBtn('news', t('newsBtn'))}${menuBtn('lang', t('lang'))}</div></div><div class="dykline" id="loadDyk">${dykHtml(dykN % FACTS.length)}</div>${bestTxt ? `<div class="best">${bestTxt}</div>` : ''}<div class="best" id="goalsLine" style="margin-top:${bestTxt ? 4 : 10}px">${goalsLineText()}</div></div>
     <div class="foot">${footHtml}</div>`);
   mkScreen('mode', 'grad', `<div class="panel glass"><h2>${t('modeTitle')}</h2><p class="sub">${t('modeSub')}</p><div class="cards" style="grid-template-columns:1fr">
     <button class="card" data-act="career"><b>${t('career')}</b><small>${t('careerD')}</small></button>
@@ -5586,7 +5659,7 @@ function handleEvents(M) {
     switch (e.t) {
       case 'grab': snd('grab'); emitP(mx, 1.05, mz, 4, 1.6, '#e0b850', 0.14, 0.5, 5); if (h && !G.demo && G.coach && G.coach.on && G.coach.step === 0) coachAdvance(); break;
       case 'release': snd('slap', 0.4); break;
-      case 'slip': snd('slip'); emitP(f.p.x, 1.1, f.p.z, 6, 2.6, '#f0cf6a', 0.19, 0.8, 7); emitP(mx, 0.9, mz, 6, 1.8, '#d9a441', 0.15, 0.7, 6); if (h && !G.demo) toast(t('tSlip'), 'bad'); say('slip'); break;
+      case 'slip': snd('slip'); emitP(f.p.x, 1.1, f.p.z, 6, 2.6, '#f0cf6a', 0.19, 0.8, 7); emitP(mx, 0.9, mz, 6, 1.8, '#d9a441', 0.15, 0.7, 6); if (h && !G.demo) { toast(t('tSlip'), 'bad'); buzz(45); } say('slip'); break;
       case 'whiff': f.rig.whiffT = 0.25; f.rig.whiffSide = f.whiffSide; snd('whoosh', 0.3); break;
       case 'step': if ((stepTick++ & 1) === 0) snd('step', 0.7); emitP(f.p.x, 0.05, f.p.z, 2, 0.8, '#b9a87a', 0.18, 0.6, 2); break;
       case 'trip': snd('whoosh', 0.7); snd('slap', 0.7); if (!G.demo) { toast(t('tTrip'), 'info'); G.shake = Math.max(G.shake, 0.12); } say('trip'); break;
@@ -5597,6 +5670,7 @@ function handleEvents(M) {
         crowdFlash(4);
         if (!G.demo && (e.type === 'caprast' || e.type === 'paca')) say(e.type, true);
         emitP(o.p.x, 0.8, o.p.z, 8, 2.5, '#d9a441', 0.18, 0.7, 6);
+        if (h) buzz([30, 30, 60]); else if (isHuman(1 - e.w)) buzz(70);
         break;
       case 'fail': if (h && !G.demo) toast(t('tFail'), 'bad'); break;
       case 'lift': snd('gasp'); G.excite = Math.max(G.excite, 0.8); if (!G.demo) { toast(t('tLift'), 'good'); say('lift', true); } break;
@@ -5612,9 +5686,9 @@ function handleEvents(M) {
       case 'golden': if (!G.demo) { banner(t('goldenT')); say('golden', true); snd('whistle'); } $('#hGold').textContent = t('golden'); break;
       case 'goldenGo': if (!G.demo) banner(t('go')); break;
       case 'tutStart': if (!G.demo) { if (isHuman(0) || isHuman(1)) toast(t('tutTitle'), 'info'); say('tutus'); snd('tick'); } break;
-      case 'tutTell': case 'tutFlip': if (!G.demo && isHuman(1 - e.w)) snd('tick', e.t === 'tutFlip' ? 0.9 : 0.5); break;
+      case 'tutTell': case 'tutFlip': if (!G.demo && isHuman(1 - e.w)) { snd('tick', e.t === 'tutFlip' ? 0.9 : 0.5); buzz(e.t === 'tutFlip' ? [14, 30, 14] : 12); } break;
       case 'tutCounter': snd('slap'); G.excite = Math.max(G.excite, 0.8); if (!RM && !G.demo) G.shake = Math.max(G.shake, 0.15); emitP(mx, 1.1, mz, 6, 2, '#f5d78a', 0.16, 0.6, 5);
-        if (!G.demo) { if (h) toast(t(e.feint ? 'tFeintRead' : 'tCounter'), 'good'); else if (isHuman(e.att)) toast(t('tCountered'), 'bad'); say('counter', true); } break;
+        if (!G.demo) { if (h) { toast(t(e.feint ? 'tFeintRead' : 'tCounter'), 'good'); buzz([20, 40, 30]); } else if (isHuman(e.att)) { toast(t('tCountered'), 'bad'); buzz(45); } say('counter', true); } break;
       case 'tutWrong': if (!G.demo) { if (h) toast(t(e.feinted ? 'tFeinted' : 'tWrong'), 'bad'); else if (isHuman(e.att) && e.feinted) toast(t('tFeintOk'), 'good'); } break;
       case 'end': G.excite = 1; crowdFlash(10); if (!G.demo) { snd('cheer'); const how = e.how; if (how === 'points' || how === 'judges' || how === 'golden') say('points', true, f.name); else say('win', true, f.name); } break;
     }
@@ -5713,6 +5787,8 @@ function showResult() {
   const dykI = nextDyk();
   saveStore();
   const newAch = checkAch(youWin === true, M, R, cfg, endGame);
+  const goalsNow = goalsRecord(youWin === true, M, cfg), showGoals = goalsEligible(cfg);
+  if (goalsNow.length) buzz([40, 60, 40]);
   const ar = arenaResult(youWin, endGame);
   const render = () => {
     const title = G.versus ? R.winner === 0 ? t('p1') + t('wins') : t('p2') + t('wins') : youWin ? t('win') : t('lose');
@@ -5727,13 +5803,15 @@ function showResult() {
       <div class="kv"><div><b>${fmtTime(M.total)}</b><small>${t('time')}</small></div><div><b>${M.f[0].score} – ${M.f[1].score}</b><small>${t('points')}</small></div><div><b>${t(howName(R.how))}</b><small>${t('moves')}</small></div></div>
       ${newAch.length ? `<div class="newrec">★ ${t('achNew')}${newAch.map(i => t('ach_' + i)).join(', ')}</div>` : ''}
       ${ar.streak ? `<div class="newrec">${ar.streak}</div>` : ''}
+      ${goalsNow.length ? `<div class="newrec">★ ${t('goalDone')}${goalsNow.map(i => t('goal_' + i)).join(', ')}</div>${goalsDoneN() === goalList().length ? `<div class="newrec">${t('goalsAll')}</div>` : ''}` : ''}
+      ${showGoals ? goalsHtml(goalsNow) + `<div class="goals-s">${t('matchStats')}: ${matchThrows(M, youWin === true)} ${t('stThrows')} · ${M.f[0].reads || 0} ${t('stReads')}</div>` : ''}
       <div class="fact"><div class="fact-cazgir">${CAZGIR_MINI}</div><div><small>${t('dyk')}</small>${factText(dykI)}</div></div>
       <div class="row c">${btns.join('')}</div>${ar.links}`;
     const endBtn = $('#resultBox [data-end]'); if (endBtn) endBtn.dataset.act = 'ending';
   };
   G.lastResultFn = render; render(); showScreen('result'); SCREENS.result.querySelector('button').focus();
   if (window.Arena && Arena.complete) Arena.complete({ mount: $('#resultBox') });   // arena-kit v1.1: kirkpinar/complete + one-tap 👍/👎 (nothing on ?auto)
-  AU.play(youWin === false ? 'gasp' : 'ok', 0.8);
+  if (goalsNow.length) AU.play('goal'); else AU.play(youWin === false ? 'gasp' : 'ok', 0.8);
 }
 // arena-kit after a bout: passport badges, the daily streak and the share / another-game row.
 // The ?auto bot and two-player bouts write nothing to the player's passport.
@@ -5959,6 +6037,7 @@ function updateHUD() {
 }
 // grip balance panel, one per human: pull band (left), gold zone, push band (right), the marker, the rival's last loads
 const TUT_KEYS = [['G', 'H'], ['L', ';']];
+let tutWarnAt = 0;
 function renderTut(M) {
   const T = M.tut;
   let anyOn = false;
@@ -5979,6 +6058,10 @@ function renderTut(M) {
     sf.style.left = pct(-W) + '%'; sf.style.width = (pct(W) - pct(-W)) + '%'; zl.style.width = zr.style.width = pct(-W) + '%';
     el.querySelector('.mk').style.left = pct(f.tutG) + '%';
     el.querySelector('.band').classList.toggle('out', Math.abs(f.tutG) > W);
+    // v2.2: el kaymadan once uyari — isaretci bolge disinda kalinca bant yanip soner (azaltilmis harekette sabit cerceve), kisa ses + titresim
+    const warn = f.tutOut > SIMLIB.TUT.out * 0.3;
+    el.querySelector('.band').classList.toggle('warn', warn && !G.paused);
+    if (warn && !G.paused && G.screen === 'play') { const nw = performance.now(); if (nw - tutWarnAt > 330) { tutWarnAt = nw; AU.play('warn'); buzz(18); } }
     // the tell the attacker shows; a switched tell (feint) flickers, or shows stripes with reduced motion
     const tell = T.ph === 'tell' ? T.shown : 0, mine = att ? T.act : T.read;
     for (const [z, d] of [[zl, -1], [zr, 1]]) {

@@ -1,5 +1,12 @@
 # Değişiklik günlüğü
 
+## 2.1.2 · Aralık 2026 (Oynanış turu)
+
+Eklenenler (oyun dengesi, puanlama ve simülasyon değişmedi)
+- **Günlük hedefler:** her UTC günü herkese aynı 3 hedef (2 maç kazan, 3 maç oyna, 3 atış yap, tutuşta 2 doğru okuma, 40 sn altında kazan, 8 puan topla). Başlık ekranında özet satırı, sonuç ekranında ilerleme ve maç özeti (atış / doğru okuma), Yenilikler · Rozetler penceresinde hedefler ve toplam istatistik (maç, atış, doğru okuma). Antrenman, 2 Oyuncu ve `?auto` sayılmaz. Yeni kayıt anahtarı: `arena.kirkpinar.goals`.
+- **Tutuş Dengesi kayma uyarısı:** işaretçi altın bölgenin dışında kalıp el kaymak üzereyken bant yanıp söner (azaltılmış harekette sabit kırmızı çerçeve), kısa uyarı sesi çalar.
+- **Dokunsal geri bildirim:** atış, karşı hamle, kayma, rakibin tutuş yüklenmesi ve hedef tamamlama anlarında titreşim (Erişilebilirlik panelindeki titreşim ayarına uyar; demo ve `?auto`'da yok).
+
 ## 2.1.1 · Aralık 2026
 
 Hata düzeltmeleri
