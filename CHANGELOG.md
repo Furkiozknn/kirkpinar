@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## 2.1.3 · Aralık 2026 (Karşılaştırma turu)
+
+Eklenenler (oyun dengesi, puanlama, simülasyon ve kayıt anahtarları değişmedi)
+- **Vuruş anı mikro-duraklaması:** atış ve sırt yere düşme anında yaklaşık 70-80 ms'lik yalnızca görüntü duraklaması. Simülasyonun sabit adımları değişmez; azaltılmış harekette, başlık demosunda ve `?auto`'da kapalıdır.
+- **"Bir sonraki sefere" ipucu:** yenilgiden sonra sonuç ekranında, o maçın verilerinden (doğru okuma, atış sayısı, bitiş şekli) türeyen tek cümlelik TR/EN ipucu. Antrenman, 2 Oyuncu ve `?auto`'da gösterilmez.
+
 ## 2.1.2 · Aralık 2026 (Oynanış turu)
 
 Eklenenler (oyun dengesi, puanlama ve simülasyon değişmedi)
