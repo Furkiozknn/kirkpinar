@@ -40,6 +40,7 @@
 - **Dynamic bout pacing & stamina:** Bouts scale across 60 / 75 / 90 / 105 / 120 seconds by class (90 s in quick match/2P; 45 s golden score tiebreaker); oil builds up constantly, requiring tactical pacing as grip strength decays.
 - **Authentic yağlı güreş moves:** Execute paça kazık, çaprast, kündeye almak (pin and roll a downed rival onto his back), yere çal (slam), crouched leg hooks, and lift & carry for 3 steps when rival balance allows.
 - **3-year championship streak:** Complete 3 consecutive career runs without abandoning to permanently secure the golden belt and turn your wrestler's belt and armband gold.
+- **Hit pause & next-time tip (v2.1.3):** a ~70 ms render-only pause on throws and back landings (off with reduced motion), and a one-line tip on the result screen after a loss, derived from that bout's stats (no new storage key).
 - **Daily goals & stats (v2.1.2):** Three goals per UTC day (e.g. win 2 bouts, land 3 throws, read the grip twice) shown on the title screen, the result screen and the Badges window, plus lifetime totals; stored in the new `arena.kirkpinar.goals` key. Vibration and a warning flash/tone when your grip is about to slip, and haptic feedback on throws and counters (respects the vibration and reduced-motion settings).
 - **Ultra-lean web performance:** A single `index.html` running Three.js r170 delivering 60 fps at 52–65 draw calls on Intel UHD 620 (64 calls, 61 fps on phone), verified by an automated bot across 23 bouts with 0 JS errors.
 

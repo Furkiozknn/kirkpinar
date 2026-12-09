@@ -655,6 +655,8 @@ html[data-arena-reduced-motion] .tutp .band.warn { animation: none; }
 @keyframes goalPop { 0% { transform: scale(1.05); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .goal.fresh { animation: none; } }
 html[data-arena-reduced-motion] .goal.fresh { animation: none; }
+.tip { margin: 8px auto 0; max-width: 460px; padding: 7px 12px; border-left: 3px solid var(--gold-light); background: rgba(0,0,0,0.28); border-radius: 4px; font-size: 13px; line-height: 1.4; color: var(--ink2); text-align: left; }
+.tip b { color: var(--gold-light); }
 .goals-s { margin-top: 4px; font-size: 12.5px; color: var(--ink2); }
 @media (max-height: 520px) { #goalsLine { display: none; } }
 @keyframes tutFk { 50% { background: rgba(176, 73, 47, 0.35); } }
@@ -3432,6 +3434,7 @@ const Q = new URLSearchParams(location.search);
 const DEBUG = Q.has('debug'), AUTO = Q.has('auto'), LOWQ = Q.has('low'), NOASSETS = Q.has('noassets');
 const IS_TOUCH = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || 'ontouchstart' in window;
 const IS_PHONE = Math.min(innerWidth, innerHeight) < 520;
+let freezeT = 0; // render-only hit pause (real seconds); the sim just waits, its fixed steps are unchanged
 let RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); // reduced motion: no camera shake for the grip-balance counter
 // arena-kit: the accessibility panel's "reduce motion" and "text size" drive the same settings
 if (window.Arena) {
@@ -4678,7 +4681,7 @@ const TX = {
     helpD: 'Tutuş Dengesi: iki taraf birbirini tutunca iki bant çıkar. Sol / sağ ile işaretçiyi altın bölgede tut; yağ bölgeyi daraltır. Rakip yüklenirken oku: çekecekse Çek, itecekse İt. Doğru okuma karşı hamle, yanlış okuma kayma. Yanıp sönen bant aldatmadır; erken okuyan daha sert karşılar ama aldatılabilir.',
     oilLim: 'yağ sınırı', beltYear: 'Yıl {n} / 3', beltKept: 'Kemer kalıcı olarak senin', beltHall: 'Kemer salonu', abandonWarn: 'Devam eden kariyeri bırakmak kemer serisini sıfırlar.',
     a11y: 'Erişilebilirlik', share: 'Paylaş', anotherGame: 'Başka oyun', daily: 'Günün Meydan Okuması', dailyD: 'Herkese aynı rakip, sıklet ve tutuş; günde bir yeni eşleşme.',
-    streakLine: 'Seri {s} gün · en iyi {b}', dailyDone: 'bugün tamam', goalsTitle: 'Günlük hedefler', goalsAll: 'Bugünün tüm hedefleri tamam!', goalDone: 'Hedef tamam: ', statsTitle: 'İstatistikler (bu cihazda)', stBouts: 'Maç', stThrows: 'Atış', stReads: 'Doğru okuma', matchStats: 'Bu maç', goal_win2: '2 maç kazan', goal_bouts3: '3 maç oyna', goal_throw3: '3 atış yap', goal_read2: 'Tutuşta 2 kez doğru oku', goal_fast1: '40 sn altında kazan', goal_pts8: 'Toplam 8 puan topla', shareWin: 'Kazandım: {how} · {time} · {pts}', shareLose: 'Kaybettim: {how} · {time} · {pts}', shareTitle: 'Başpehlivan oldum · {n} galibiyet',
+    streakLine: 'Seri {s} gün · en iyi {b}', dailyDone: 'bugün tamam', goalsTitle: 'Günlük hedefler', goalsAll: 'Bugünün tüm hedefleri tamam!', goalDone: 'Hedef tamam: ', statsTitle: 'İstatistikler (bu cihazda)', stBouts: 'Maç', stThrows: 'Atış', stReads: 'Doğru okuma', matchStats: 'Bu maç', tipHead: 'Bir sonraki sefere', tipRead: 'Tutuş Dengesi\'nde rakibin yüklenişini oku: çekiyorsa Çek, itiyorsa İt ile karşıla; doğru okuma karşı hamle getirir.', tipNoThrow: 'Hiç atış yapamadın: hamle düğmesi yandığında hemen bas, tutuş uzadıkça yağ ve yorgunluk seni de zayıflatır.', tipPoints: 'Sayıyla kaybettin: süre dolmadan bir atış ya da kaldırma dene, pasif kalma.', tipThrown: 'Yağ ve yorgunlukla tutuş zayıflar: uzun tutuşta rakibin hamlesini bekleme, ilk hamleyi sen kur.', tipGeneral: 'Maç başındaki rakip kartına bak ve tarzına göre oyna; Antrenman\'da hamleleri rahatça dene.', goal_win2: '2 maç kazan', goal_bouts3: '3 maç oyna', goal_throw3: '3 atış yap', goal_read2: 'Tutuşta 2 kez doğru oku', goal_fast1: '40 sn altında kazan', goal_pts8: 'Toplam 8 puan topla', shareWin: 'Kazandım: {how} · {time} · {pts}', shareLose: 'Kaybettim: {how} · {time} · {pts}', shareTitle: 'Başpehlivan oldum · {n} galibiyet',
     newsBtn: 'Yenilikler · Rozetler', newsTitle: 'Yenilikler', newsVer: 'Sürüm 2.1.1 · Aralık 2026', badgesTitle: 'Rozetler', recordsTitle: 'Rekorlar (bu cihazda)', moreGames: 'Diğer oyunlar', achNew: 'Yeni rozet: ', locked: 'Kilitli', recWins: 'Galibiyet', recTitles: 'Başpehlivanlık', recFast: 'En hızlı galibiyet', recStreak: 'Üst üste galibiyet',
     nw1: 'Rozetler: ilk galibiyet, künde, yere çalma, günün pehlivanı ve altın kemer gibi 9 rozet; bu cihazda saklanır.', nw2: 'Rekorlar bu pencerede: galibiyet, başpehlivanlık, en hızlı galibiyet ve üst üste galibiyet.', nw3: 'Başlık ekranında sürüm etiketi ve "Diğer oyunlar" bağlantısı.', nw4: 'Azaltılmış hareket açıkken bitiş konfetisi artık çıkmıyor.', nw5: 'Sayfa: Türkçe açıklama, paylaşım kartı, simge, tema rengi ve 404 sayfası.',
     ach_first: 'İlk Galibiyet', ach_firstD: 'Bir güreşi kazan.', ach_fast: 'Şimşek', ach_fastD: '25 saniyede ya da daha kısa sürede kazan.', ach_kunde: 'Künde Ustası', ach_kundeD: 'Rakibi künde ile yen.', ach_throw: 'Yere Çalan', ach_throwD: 'Yere çalarak ya da taşıyarak kazan.', ach_streak3: 'Üçleme', ach_streak3D: 'Üst üste 3 güreş kazan.', ach_daily: 'Günün Pehlivanı', ach_dailyD: 'Günün meydan okumasını kazan.', ach_ten: 'On Galibiyet', ach_tenD: 'Toplam 10 güreş kazan.', ach_title: 'Başpehlivan', ach_titleD: 'Kariyeri bitir.', ach_belt: 'Altın Kemer', ach_beltD: 'Kemeri kalıcı olarak kazan.',
@@ -4745,7 +4748,7 @@ const TX = {
     helpD: 'Grip Balance: when both wrestlers hold each other, two bands appear. Keep the marker in the gold zone with left / right; oil narrows the zone. Read the rival as he loads up: Pull if he will pull, Push if he will push. A right read is a counter, a wrong read is a slip. A flickering band is a feint; an early read hits harder but can be fooled.',
     oilLim: 'oil limit', beltYear: 'Year {n} of 3', beltKept: 'Belt kept for good', beltHall: 'Belt hall', abandonWarn: 'Abandoning a run in progress resets your belt streak.',
     a11y: 'Accessibility', share: 'Share', anotherGame: 'Another game', daily: 'Daily challenge', dailyD: 'Same rival, class and grip for everyone; a new pairing every day.',
-    streakLine: 'Streak {s} · best {b}', dailyDone: 'done today', goalsTitle: 'Daily goals', goalsAll: "All of today's goals are done!", goalDone: 'Goal done: ', statsTitle: 'Stats (on this device)', stBouts: 'Bouts', stThrows: 'Throws', stReads: 'Correct reads', matchStats: 'This bout', goal_win2: 'Win 2 bouts', goal_bouts3: 'Play 3 bouts', goal_throw3: 'Land 3 throws', goal_read2: 'Read the grip right 2 times', goal_fast1: 'Win in under 40 s', goal_pts8: 'Score 8 points in total', shareWin: 'Won: {how} · {time} · {pts}', shareLose: 'Lost: {how} · {time} · {pts}', shareTitle: 'Became Başpehlivan · {n} wins',
+    streakLine: 'Streak {s} · best {b}', dailyDone: 'done today', goalsTitle: 'Daily goals', goalsAll: "All of today's goals are done!", goalDone: 'Goal done: ', statsTitle: 'Stats (on this device)', stBouts: 'Bouts', stThrows: 'Throws', stReads: 'Correct reads', matchStats: 'This bout', tipHead: 'Next time', tipRead: 'In the grip balance, read the rival\'s load: Pull if they pull, Push if they push; a right read earns a counter.', tipNoThrow: 'You landed no throw: press as soon as the move button lights up; the longer the grip, the more oil and fatigue weaken you too.', tipPoints: 'Lost on points: try a throw or a lift before time runs out instead of staying passive.', tipThrown: 'Oil and fatigue weaken the grip: in a long clinch do not wait for the rival\'s move, make the first one yourself.', tipGeneral: 'Check the rival card before the bout and play to their style; try moves freely in Training.', goal_win2: 'Win 2 bouts', goal_bouts3: 'Play 3 bouts', goal_throw3: 'Land 3 throws', goal_read2: 'Read the grip right 2 times', goal_fast1: 'Win in under 40 s', goal_pts8: 'Score 8 points in total', shareWin: 'Won: {how} · {time} · {pts}', shareLose: 'Lost: {how} · {time} · {pts}', shareTitle: 'Became Başpehlivan · {n} wins',
     newsBtn: "What's new · Badges", newsTitle: "What's new", newsVer: 'Version 2.1.1 · December 2026', badgesTitle: 'Badges', recordsTitle: 'Records (on this device)', moreGames: 'More games', achNew: 'New badge: ', locked: 'Locked', recWins: 'Wins', recTitles: 'Titles', recFast: 'Fastest win', recStreak: 'Win streak',
     nw1: 'Badges: 9 badges such as first win, künde, slam, daily champion and the golden belt, kept on this device.', nw2: 'Records in this window: wins, titles, fastest win and win streak.', nw3: 'A version tag on the title screen and a "More games" link.', nw4: 'The ending confetti no longer plays when reduced motion is on.', nw5: 'Page: description, share card, icon, theme colour and a 404 page.',
     ach_first: 'First Win', ach_firstD: 'Win a bout.', ach_fast: 'Lightning', ach_fastD: 'Win in 25 seconds or less.', ach_kunde: 'Künde Master', ach_kundeD: 'Win by künde.', ach_throw: 'The Slammer', ach_throwD: 'Win by a slam or a carry.', ach_streak3: 'Hat-trick', ach_streak3D: 'Win 3 bouts in a row.', ach_daily: "Day's Pehlivan", ach_dailyD: 'Win the daily challenge.', ach_ten: 'Ten Wins', ach_tenD: 'Win 10 bouts in total.', ach_title: 'Başpehlivan', ach_titleD: 'Finish the career.', ach_belt: 'Golden Belt', ach_beltD: 'Keep the belt for good.',
@@ -4990,6 +4993,18 @@ function goalList() {
   const d = Math.floor(Date.now() / 864e5);
   if (goals.day !== d) { goals.day = d; goals.prog = {}; goals.done = {}; }
   return [0, 1, 3].map(k => GOAL_DEFS[(d + k) % GOAL_DEFS.length]);
+}
+function nextTip(M, R, cfg) {
+  if (AUTO || G.versus || !cfg || cfg.training || cfg.mode === 'training') return '';
+  const f0 = M.f[0], st = M.stats || {};
+  // slams bump stats.throws but not f.throws: if the totals don't add up, a slam happened, so don't claim "no throw"
+  const th = (f0.throws || 0) + ((st.throws || 0) - (f0.throws || 0) - (M.f[1].throws || 0) > 0 ? 1 : 0);
+  let k = 'tipGeneral';
+  if ((st.tut || 0) >= 2 && !(f0.reads || 0)) k = 'tipRead';
+  else if (R.how === 'points' || R.how === 'judges' || R.how === 'golden') k = th === 0 ? 'tipNoThrow' : 'tipPoints';
+  else if (th === 0) k = 'tipNoThrow';
+  else if (R.how && R.how !== 'fall') k = 'tipThrown';
+  return `<div class="tip"><b>${t('tipHead')}:</b> ${t(k)}</div>`;
 }
 const goalsEligible = cfg => !AUTO && !G.versus && !cfg.training && cfg.mode !== 'training';
 function goalsRecord(youWin, M, cfg) {
@@ -5666,6 +5681,7 @@ function handleEvents(M) {
       case 'windup': snd('grunt'); if (!G.demo) { toast(t(e.type), 'info'); if (h && G.coach && G.coach.on && G.coach.step === 3) coachAdvance(); } break;
       case 'throw':
         applyThrow(f, o, e.type);
+        if (!G.demo && !AUTO && !RM) freezeT = Math.max(freezeT, 0.07);
         G.excite = 1;
         crowdFlash(4);
         if (!G.demo && (e.type === 'caprast' || e.type === 'paca')) say(e.type, true);
@@ -5679,7 +5695,7 @@ function handleEvents(M) {
       case 'knock': crowdFlash(3); G.excite = Math.max(G.excite, 0.7); if (!G.demo) { toast(t('tKnock') + e.pts, 'good'); say('knock'); } $('#hScore').textContent = ptsOf(M); break;
       case 'fall': snd('whoosh', 0.5); break;
       case 'fallback': G.slowT = 1.25; G.excite = 1; snd('gasp'); break;
-      case 'land': crowdFlash(5); snd('thud', e.kind === 'back' ? 1 : 0.7); if (!G.demo) G.shake = Math.max(G.shake, 0.35); emitP(f.p.x, 0.1, f.p.z, 10, 2.2, '#cdbd8a', 0.22, 0.8, 3); emitP(f.p.x, 0.3, f.p.z, 6, 2, '#d9a441', 0.14, 0.7, 6); break;
+      case 'land': if (!G.demo && !AUTO && !RM && e.kind === 'back') freezeT = Math.max(freezeT, 0.08); crowdFlash(5); snd('thud', e.kind === 'back' ? 1 : 0.7); if (!G.demo) G.shake = Math.max(G.shake, 0.35); emitP(f.p.x, 0.1, f.p.z, 10, 2.2, '#cdbd8a', 0.22, 0.8, 3); emitP(f.p.x, 0.3, f.p.z, 6, 2, '#d9a441', 0.14, 0.7, 6); break;
       case 'kunde': G.excite = 0.8; if (!G.demo) { toast(t('tKunde'), 'good'); say('kunde', true); } break;
       case 'kundewin': G.slowT = 1.0; G.excite = 1; break;
       case 'escape': if (!G.demo) toast(t('tEscape'), 'info'); break;
@@ -5803,6 +5819,7 @@ function showResult() {
       <div class="kv"><div><b>${fmtTime(M.total)}</b><small>${t('time')}</small></div><div><b>${M.f[0].score} – ${M.f[1].score}</b><small>${t('points')}</small></div><div><b>${t(howName(R.how))}</b><small>${t('moves')}</small></div></div>
       ${newAch.length ? `<div class="newrec">★ ${t('achNew')}${newAch.map(i => t('ach_' + i)).join(', ')}</div>` : ''}
       ${ar.streak ? `<div class="newrec">${ar.streak}</div>` : ''}
+      ${youWin === false ? nextTip(M, R, cfg) : ''}
       ${goalsNow.length ? `<div class="newrec">★ ${t('goalDone')}${goalsNow.map(i => t('goal_' + i)).join(', ')}</div>${goalsDoneN() === goalList().length ? `<div class="newrec">${t('goalsAll')}</div>` : ''}` : ''}
       ${showGoals ? goalsHtml(goalsNow) + `<div class="goals-s">${t('matchStats')}: ${matchThrows(M, youWin === true)} ${t('stThrows')} · ${M.f[0].reads || 0} ${t('stReads')}</div>` : ''}
       <div class="fact"><div class="fact-cazgir">${CAZGIR_MINI}</div><div><small>${t('dyk')}</small>${factText(dykI)}</div></div>
@@ -6164,7 +6181,8 @@ function frame(now) {
       if (G.vsAuto <= 0) { G.vsAuto = 0; onAct('vsGo'); }
     } else G.vsAuto = 0;
   }
-  if (!G.paused && G.screen !== 'pause') {
+  if (freezeT > 0) freezeT = G.screen === 'play' ? freezeT - dt : 0;
+  if (!G.paused && G.screen !== 'pause' && freezeT <= 0) {
     const slow = G.slowT > 0 ? 0.3 : 1, spd = AUTO ? (+Q.get('fast') || 6) : 1;
     G.acc += dt * slow * spd;
     let n = 0; while (G.acc >= DT && n < 40) { G.acc -= DT; if (!G.replay) simStep(DT); n++; }
